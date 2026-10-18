@@ -1,0 +1,31 @@
+# OS 산출물
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 에디터/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.cursor/
+
+# 환경 변수/비밀
+.env
+.env.*
+!.env.example
+
+# 로그
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# 색인, 평가 결과 등 생성 데이터 (블로그 원문이 포함되므로 커밋하지 않음)
+data/
+
+# 웹 (3단계)
+node_modules/

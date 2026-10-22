@@ -1,0 +1,10 @@
+[project]
+name = "blog-semantic-search"
+version = "0.0.0"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+# 저장소가 볼륨으로 붙으므로 캐시 폴더를 만들지 않는다
+addopts = "-p no:cacheprovider"

@@ -1,0 +1,25 @@
+# 사용법
+#   docker compose run --rm app <명령>   예: docker compose run --rm app check
+#   docker compose run --rm test         테스트 실행
+services:
+  app: &app
+    build: .
+    image: blog-semantic-search
+    volumes:
+      - .:/app
+      # 블로그 글은 읽기 전용. 다른 블로그는 POSTS_DIR 환경 변수로 경로를 바꾼다
+      - ${POSTS_DIR:-../satinbower/_posts}:/data/posts:ro
+      # e5-small 모델 파일 캐시. 컨테이너를 지워도 다시 받지 않는다
+      - model-cache:/root/.cache/huggingface
+    environment:
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      # Docker Desktop은 기본 제공. Linux Docker에서도 같은 주소를 쓰기 위함
+      - host.docker.internal:host-gateway
+
+  test:
+    <<: *app
+    entrypoint: ["pytest"]
+
+volumes:
+  model-cache:

@@ -1,0 +1,19 @@
+# 블로그마다 다른 값과 실험 조건. 코드에는 이 값들을 박지 않는다 (docs/TODO.md M5).
+
+blog:
+  posts_dir: /data/posts            # 컨테이너 안 경로 (compose.yaml에서 연결)
+  site_url: https://dapin1490.github.io
+  baseurl: /satinbower
+  permalink: /posts/:title/         # Chirpy 기본값. :title은 파일 이름에서 날짜를 뺀 부분
+
+chunking:
+  max_tokens: 512                   # e5-small 입력 한도 (docs/기획.md 4.3)
+
+models:
+  large:
+    name: bge-m3                    # Ollama
+  small:
+    repo: Xenova/multilingual-e5-small
+    onnx_file: onnx/model_quantized.onnx   # 브라우저(transformers.js)가 기본으로 받는 파일
+
+data_dir: /app/data

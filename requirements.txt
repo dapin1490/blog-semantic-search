@@ -1,0 +1,10 @@
+# 직접 쓰는 라이브러리만 버전을 고정한다. 하위 의존성은 pip가 맞춘다.
+chromadb==1.5.9
+kiwipiepy==0.24.1
+rank-bm25==0.2.2
+onnxruntime==1.31.0
+tokenizers==0.23.3
+huggingface-hub==2.2.0
+PyYAML==6.0.3
+numpy==2.5.4
+pytest==9.1.1

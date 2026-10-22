@@ -4,7 +4,7 @@ Jekyll Chirpy 테마 블로그([새틴바우어](https://dapin1490.github.io/sat
 
 현재 블로그 검색은 글자가 일치하는 글을 최신순으로 보여줍니다. 이 프로젝트는 임베딩 기반 의미 검색을 만들고, 기존 검색과의 차이를 평가셋과 지표(Recall@5, MRR)로 비교합니다.
 
-> 상태: 1단계(로컬 RAG) 구현 중. 정식 릴리스 전까지 비공개 저장소입니다.
+> 상태: 1단계(로컬 RAG) 완료, 2단계(평가) 준비 중. 정식 릴리스 전까지 비공개 저장소입니다.
 
 ---
 
@@ -77,7 +77,37 @@ docker compose run --rm app check
 - 블로그 글 폴더는 읽기 전용으로 연결되므로 이 저장소의 어떤 명령도 블로그 글을 바꾸지 않습니다.
 - Ollama 주소가 다르면 `.env`에 `OLLAMA_URL`을 적습니다.
 
-### 4. 테스트
+### 4. 색인 만들기
+
+블로그 글을 가공해 `data/`에 저장합니다. `data/`에는 블로그 원문이 들어가므로 git에서 제외됩니다.
+
+```
+docker compose run --rm app preprocess       # 전처리 -> data/processed/posts.jsonl
+docker compose run --rm app chunk            # 청킹 -> data/processed/chunks.jsonl
+docker compose run --rm app index            # 임베딩(bge-m3, e5-small), BM25 -> data/index/
+docker compose run --rm app verify-anchors   # (선택) 소제목 링크를 공개 블로그 페이지와 대조
+```
+
+- `index`는 두 모델 임베딩에 몇 분 걸립니다. 일부만 다시 만들 때는 `index bm25`, `index large`, `index small`처럼 고릅니다.
+- 블로그에 새 글을 올린 뒤에는 네 명령을 다시 실행합니다. 색인 조건과 원본 해시는 `data/index/manifest.json`에 남습니다.
+
+### 5. 검색과 질문
+
+```
+docker compose run --rm app search "설비 예측정비 도입 순서"
+docker compose run --rm app search "코딩테스트 준비" --mode bm25
+docker compose run --rm app search "코딩테스트 준비" --mode vector --model small
+docker compose run --rm app ask "현대오토에버 모빌리티 스쿨 들어가려면 코딩테스트 봐?"
+```
+
+- `search`는 블로그 화면 구성대로 검색 결과, 검색 결과 더보기, 이것도 읽어보세요를 보여줍니다([ADR 6](docs/ADR/20261019-0006-blog-integration-and-result-ui.md)). 결과마다 일치한 소제목으로 가는 링크가 붙습니다.
+    - `--mode`: `hybrid`(기본), `vector`, `bm25`
+    - `--model`: `large`(bge-m3, 기본), `small`(e5-small, 블로그 배포용)
+    - `--chunks`: 글로 묶기 전 청크 단위 결과
+- `ask`는 하이브리드 검색 상위 5개 청크를 근거로 `qwen3:8b`가 답하고 출처 링크를 붙입니다. 로컬 전용이며 블로그에는 배포하지 않습니다.
+- 기준값과 개수는 `config.yaml`의 `results`에서 바꿉니다. 지금 기준값은 임시값이고 2단계 평가로 정합니다.
+
+### 6. 테스트
 
 ```
 docker compose run --rm test

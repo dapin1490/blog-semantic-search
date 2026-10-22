@@ -12,9 +12,17 @@ chunking:
 models:
   large:
     name: bge-m3                    # Ollama
+    # 질문 임베딩만 CPU로. GPU(VRAM 8GB)에 qwen3:8b와 함께 올리지 못해 질문마다 모델을 바꿔 올리느라
+    # 약 10초가 걸렸다. CPU로 돌리면 둘 다 메모리에 남아 0.1초. GPU와 CPU 벡터는 같다(코사인 1.0)
+    query_on_cpu: true
   small:
     repo: Xenova/multilingual-e5-small
     onnx_file: onnx/model_quantized.onnx   # 브라우저(transformers.js)가 기본으로 받는 파일
+  generator:
+    name: qwen3:8b                  # Ollama. 이 PC(VRAM 8GB)의 상한. 가벼운 대안은 gemma3:latest
+
+answer:
+  sources: 5                        # LLM에 근거로 넣을 청크 수 (하이브리드 검색 상위)
 
 results:                            # 검색 결과 화면 (ADR 6)
   # 기준값은 벡터 유사도(코사인) 기준. 모델마다 점수 범위가 달라 따로 둔다.

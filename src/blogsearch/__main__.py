@@ -7,6 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 from . import ollama
+from .answer import build_messages, cited_numbers
 from .chunking import chunk_post
 from .config import load_config
 from .e5 import PASSAGE_PREFIX, E5Embedder, passage_token_counter
@@ -180,6 +181,36 @@ def search(config: dict, query: str, mode: str, model: str, k: int, show_chunks:
     return 0
 
 
+def ask(config: dict, question: str, model: str) -> int:
+    data = Path(config["data_dir"])
+    posts = {p["post_id"]: p for p in read_jsonl(data / "processed" / "posts.jsonl")}
+    searcher = Searcher(config)
+    hits = searcher.search(question, "hybrid", model, config["answer"]["sources"])
+    sources = []
+    for cid, _ in hits:
+        c = searcher.chunks[cid]
+        post = posts[c["post_id"]]
+        link = config["blog"]["site_url"].rstrip("/") + post["url"] + (f"#{c['anchor']}" if c["anchor"] else "")
+        sources.append({"title": post["title"], "heading": " > ".join(c["heading_path"]), "text": c["text"], "link": link})
+
+    generator = config["models"]["generator"]["name"]
+    print(f"[{generator}, 근거: 하이브리드 {COLLECTIONS[model]} 상위 {len(sources)}개] {question}\n")
+    started, first, answer = time.time(), None, ""
+    for piece in ollama.chat_stream(build_messages(question, sources), model=generator, base_url=config["ollama_url"]):
+        first = first or time.time()
+        answer += piece
+        print(piece, end="", flush=True)
+    print(f"\n\n(첫 글자까지 {first - started:.1f}초, 전체 {time.time() - started:.1f}초)" if first else "")
+
+    cited = cited_numbers(answer, len(sources))
+    print("\n출처" + ("" if cited else " (답변이 인용한 자료 없음. 검색된 자료)"))
+    for i, s in enumerate(sources, start=1):
+        mark = "*" if i in cited else " "
+        label = f"{s['title']} > {s['heading']}" if s["heading"] else s["title"]
+        print(f" {mark}[{i}] {label}\n     {s['link']}")
+    return 0
+
+
 def verify_anchors(config: dict) -> int:
     data = Path(config["data_dir"]) / "processed"
     posts = read_jsonl(data / "posts.jsonl")
@@ -208,6 +239,9 @@ def main() -> int:
     p.add_argument("--model", choices=["large", "small"], default="large", help="large: bge-m3, small: e5-small")
     p.add_argument("-k", type=int, default=10, help="검색 결과에 보여줄 글 수")
     p.add_argument("--chunks", action="store_true", help="글로 묶기 전 청크 단위 결과 보기")
+    p = sub.add_parser("ask", help="검색한 글을 근거로 로컬 LLM이 답변 (출처 링크 포함)")
+    p.add_argument("question")
+    p.add_argument("--model", choices=["large", "small"], default="large", help="근거 검색에 쓸 임베딩 모델")
     args = parser.parse_args()
 
     config = load_config()
@@ -221,6 +255,8 @@ def main() -> int:
         return index(config, args.parts or ["large", "small", "bm25"])
     if args.command == "search":
         return search(config, args.query, args.mode, args.model, args.k, args.chunks)
+    if args.command == "ask":
+        return ask(config, args.question, args.model)
     if args.command == "verify-anchors":
         return verify_anchors(config)
     return 1

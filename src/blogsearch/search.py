@@ -69,7 +69,8 @@ class Searcher:
     def embed_query(self, query: str, model: str):
         models = self.config["models"]
         if model == "large":
-            return ollama.embed([query], model=models["large"]["name"], base_url=self.config["ollama_url"])
+            return ollama.embed([query], model=models["large"]["name"], base_url=self.config["ollama_url"],
+                                cpu=models["large"].get("query_on_cpu", False))
         if self._e5 is None:
             self._e5 = E5Embedder(models["small"]["repo"], models["small"]["onnx_file"])
         return self._e5.embed([query], QUERY_PREFIX)

@@ -12,6 +12,7 @@ from .config import load_config
 from .e5 import PASSAGE_PREFIX, E5Embedder, passage_token_counter
 from .index import COLLECTIONS, open_client, posts_hash, write_collection
 from .preprocess import preprocess_all
+from .search import KEEP_TAGS, Searcher, write_bm25_tokens
 from .verify import fetch_live_ids, missing_anchors
 
 
@@ -83,37 +84,59 @@ def chunk(config: dict) -> int:
     return 0
 
 
-def index(config: dict) -> int:
+def index(config: dict, parts: list[str]) -> int:
     data = Path(config["data_dir"])
     posts = {p["post_id"]: p for p in read_jsonl(data / "processed" / "posts.jsonl")}
     chunks = read_jsonl(data / "processed" / "chunks.jsonl")
     texts = [c["text"] for c in chunks]
     models = config["models"]
-    client = open_client(data)
 
-    started = time.time()
-    vectors = ollama.embed(texts, model=models["large"]["name"], base_url=config["ollama_url"])
-    print(f"{models['large']['name']}: {vectors.shape[0]}개 x {vectors.shape[1]}차원, {time.time() - started:.0f}초")
-    write_collection(client, COLLECTIONS["large"], chunks, posts, vectors, models["large"]["name"])
+    if "large" in parts:
+        started = time.time()
+        vectors = ollama.embed(texts, model=models["large"]["name"], base_url=config["ollama_url"])
+        print(f"{models['large']['name']}: {vectors.shape[0]}개 x {vectors.shape[1]}차원, {time.time() - started:.0f}초")
+        write_collection(open_client(data), COLLECTIONS["large"], chunks, posts, vectors, models["large"]["name"])
 
-    started = time.time()
-    e5 = E5Embedder(models["small"]["repo"], models["small"]["onnx_file"], config["chunking"]["max_tokens"])
-    vectors = e5.embed(texts, PASSAGE_PREFIX)
-    print(f"{models['small']['repo']}: {vectors.shape[0]}개 x {vectors.shape[1]}차원, {time.time() - started:.0f}초")
-    write_collection(client, COLLECTIONS["small"], chunks, posts, vectors, models["small"]["repo"])
+    if "small" in parts:
+        started = time.time()
+        e5 = E5Embedder(models["small"]["repo"], models["small"]["onnx_file"], config["chunking"]["max_tokens"])
+        vectors = e5.embed(texts, PASSAGE_PREFIX)
+        print(f"{models['small']['repo']}: {vectors.shape[0]}개 x {vectors.shape[1]}차원, {time.time() - started:.0f}초")
+        write_collection(open_client(data), COLLECTIONS["small"], chunks, posts, vectors, models["small"]["repo"])
 
-    manifest = {
+    if "bm25" in parts:
+        started = time.time()
+        write_bm25_tokens(data / "index" / "bm25_tokens.jsonl", chunks)
+        print(f"BM25 형태소 분석: {len(chunks)}개, {time.time() - started:.0f}초")
+
+    # 일부만 다시 만들 때도 나머지 기록은 유지한다
+    out = data / "index" / "manifest.json"
+    manifest = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    manifest.update({
         "built_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "rebuilt": parts,
         "posts": len(posts),
         "chunks": len(chunks),
         "models": {"large": models["large"]["name"], "small": f"{models['small']['repo']} ({models['small']['onnx_file']})"},
         "chunk_max_tokens": config["chunking"]["max_tokens"],
         "math_handling": "수식은 그대로 두고 use_math 글에서 $만 제거",
+        "bm25_tags": sorted(KEEP_TAGS),
         "posts_hash": posts_hash(Path(config["blog"]["posts_dir"])),
-    }
-    out = data / "index" / "manifest.json"
+    })
     out.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Chroma: {data / 'index' / 'chroma'}, 조건 기록: {out}")
+    print(f"조건 기록: {out}")
+    return 0
+
+
+def search(config: dict, query: str, mode: str, model: str, k: int) -> int:
+    data = Path(config["data_dir"])
+    chunks = {c["chunk_id"]: c for c in read_jsonl(data / "processed" / "chunks.jsonl")}
+    label = mode if mode == "bm25" else f"{mode}, {COLLECTIONS[model]}"
+    print(f"[{label}] {query}")
+    for rank, (cid, score) in enumerate(Searcher(config).search(query, mode, model, k), start=1):
+        c = chunks[cid]
+        heading = " > ".join(c["heading_path"]) or "(첫머리)"
+        print(f"{rank:2}. {score:.4f}  {c['post_id']}  {heading}")
     return 0
 
 
@@ -137,7 +160,13 @@ def main() -> int:
     sub.add_parser("preprocess", help="블로그 글 전처리 -> data/processed/posts.jsonl")
     sub.add_parser("chunk", help="청킹 -> data/processed/chunks.jsonl")
     sub.add_parser("verify-anchors", help="청크의 소제목 앵커를 공개 블로그 페이지와 대조")
-    sub.add_parser("index", help="두 모델로 청크 임베딩 -> data/index/chroma")
+    p = sub.add_parser("index", help="청크 색인 (두 모델 임베딩 -> Chroma, BM25 형태소 분석)")
+    p.add_argument("parts", nargs="*", choices=["large", "small", "bm25"], help="생략하면 전부")
+    p = sub.add_parser("search", help="검색 (청크 단위)")
+    p.add_argument("query")
+    p.add_argument("--mode", choices=["hybrid", "vector", "bm25"], default="hybrid")
+    p.add_argument("--model", choices=["large", "small"], default="large", help="large: bge-m3, small: e5-small")
+    p.add_argument("-k", type=int, default=10)
     args = parser.parse_args()
 
     config = load_config()
@@ -148,7 +177,9 @@ def main() -> int:
     if args.command == "chunk":
         return chunk(config)
     if args.command == "index":
-        return index(config)
+        return index(config, args.parts or ["large", "small", "bm25"])
+    if args.command == "search":
+        return search(config, args.query, args.mode, args.model, args.k)
     if args.command == "verify-anchors":
         return verify_anchors(config)
     return 1

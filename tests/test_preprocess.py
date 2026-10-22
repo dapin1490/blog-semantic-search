@@ -147,9 +147,54 @@ def test_style_and_script_removed_with_contents():
 
 
 def test_html_heading_becomes_markdown_heading():
+    # Chirpy는 HTML 소제목에 id를 붙이지 않으므로 앵커 표기도 없다. id 속성이 있으면 그것을 쓴다
     text = clean("<h2>인공지능, 머신러닝</h2>\n<p>내용</p>\n<h3 id='x'>세부</h3>")
-    assert "## 인공지능, 머신러닝" in text
-    assert "### 세부" in text
+    assert "## 인공지능, 머신러닝\n" in text
+    assert "### 세부 {#x}" in text
+
+
+# --- 소제목 앵커 표기 (규칙 자체는 tests/test_anchors.py) -------------------------------
+
+def test_heading_gets_anchor_mark_in_document_order():
+    text = clean("""\
+        ## 왜 필요한가
+        a
+        ## 왜 필요한가
+        b
+        """)
+    assert "## 왜 필요한가 {#왜-필요한가}" in text
+    assert "## 왜 필요한가 {#왜-필요한가-1}" in text
+
+
+def test_anchor_from_raw_heading_before_inline_cleanup():
+    assert "## 2. application.properties 수정 {#2-applicationproperties-수정}" in clean(
+        "## 2. `application.properties` 수정")
+
+
+def test_anchor_ignores_html_tags_in_heading():
+    assert "{#on2}" in clean("### O(n<sup>2</sup>)")
+
+
+def test_anchor_keeps_tag_text_inside_inline_code():
+    # 인라인 코드 안의 태그는 화면에 글자로 보이므로 앵커에도 들어간다
+    assert "{#313-br}" in clean("### 3.1.3 `<br>`")
+    assert "{#312-pp}" in clean("### 3.1.2 `<p></p>`")
+
+
+def test_heading_inside_markdown_details_uses_basic_rule():
+    text = clean("""\
+        ## 바깥 소제목
+        <details markdown="1"><summary>자세히 보기</summary>
+
+        ## 안쪽 소제목
+        내용
+        </details>
+
+        ## 다시 바깥
+        """)
+    assert "## 바깥 소제목 {#바깥-소제목}" in text
+    assert "## 안쪽 소제목 {#section}" in text
+    assert "## 다시 바깥 {#다시-바깥}" in text
 
 
 def test_non_html_angle_brackets_kept():

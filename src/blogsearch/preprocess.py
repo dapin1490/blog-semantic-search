@@ -10,6 +10,8 @@ from pathlib import Path
 
 import yaml
 
+from .anchors import HEADING, AnchorMaker
+
 FRONT_MATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
 DATE_PREFIX = re.compile(r"^\d{4}-\d{2}-\d{2}-")
 
@@ -31,6 +33,8 @@ LINK_TEXT = r"\[((?:[^\[\]]|\[[^\[\]]*\])*)\]"
 LINK_URL = r"\((?:[^()]|\([^)]*\))*\)"
 INLINE_CODE = re.compile(r"(`+)(.+?)\1")
 TABLE_SEPARATOR = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
+BLOCK_TAG = re.compile(r"<(/?)(details|div)\b([^>]*)>", re.I)
+MARKDOWN_ATTR = re.compile(r"""markdown\s*=\s*["']?1""")
 
 
 def post_url(post_id: str, baseurl: str, permalink: str) -> str:
@@ -87,12 +91,53 @@ def _remove_fenced_code(md: str) -> tuple[str, int]:
     return "\n".join(out), count
 
 
+def _visible_heading(title: str) -> str:
+    """kramdown은 화면에 보이는 글자로 id를 만든다: O(n<sup>2</sup>) -> on2, `<br>` -> br."""
+    parts = INLINE_CODE.split(title)  # [밖, 백틱, 코드, 밖, ...]
+    return "".join(
+        part if i % 3 == 2 else (TAG.sub("", part) if i % 3 == 0 else "")
+        for i, part in enumerate(parts)
+    )
+
+
+def _mark_anchors(md: str) -> str:
+    """소제목 줄 끝에 블로그 페이지의 실제 id를 {#id}로 붙인다.
+
+    HTML 태그를 지우고 나면 소제목이 <details markdown="1"> 안에 있었는지 알 수 없으므로
+    전처리에서 계산한다. 원문 소제목(인라인 서식을 지우기 전)으로 계산해야 페이지와 같다.
+    """
+    maker, open_blocks, out = AnchorMaker(), [], []
+    for line in md.split("\n"):
+        m = HEADING.match(line)
+        if m:
+            title = re.sub(r"\s+#+$", "", m.group(2))  # 닫는 # 표기
+            anchor = maker.make(_visible_heading(title), basic=any(open_blocks))
+            line = f"{m.group(1)} {title} {{#{anchor}}}"
+        for tag in BLOCK_TAG.finditer(line):
+            if tag.group(1):
+                if open_blocks:
+                    open_blocks.pop()
+            else:
+                open_blocks.append(bool(MARKDOWN_ATTR.search(tag.group(3))))
+        out.append(line)
+    return "\n".join(out)
+
+
+def _html_heading(m: re.Match) -> str:
+    # Chirpy는 HTML 소제목에 id를 붙이지 않는다. 직접 쓴 id 속성이 있을 때만 앵커로 쓴다
+    hashes, attrs, title = "#" * int(m.group(1)), m.group(2), m.group(3).strip()
+    id_attr = re.search(r"""\bid\s*=\s*["']([^"']+)""", attrs)
+    mark = f" {{#{id_attr.group(1)}}}" if id_attr else ""
+    return f"\n{hashes} {title}{mark}\n"
+
+
 def clean_body(md: str, *, use_math: bool = False, render_liquid: bool = True) -> tuple[str, dict]:
     removed = {"code_blocks": 0, "html_tags": 0, "liquid": 0}
     text = md.replace("\r\n", "\n")
 
     # 코드 블록을 가장 먼저 지운다. 코드 안의 #, <태그>, [링크]가 아래 규칙에 걸리지 않게
     text, removed["code_blocks"] = _remove_fenced_code(text)
+    text = _mark_anchors(text)
 
     # 인라인 코드는 화면에 글자 그대로 보이므로, 아래 규칙에 걸리지 않게 빼 두었다가 마지막에 되돌린다
     codes: list[str] = []
@@ -107,11 +152,7 @@ def clean_body(md: str, *, use_math: bool = False, render_liquid: bool = True) -
     # 안쪽까지 통째로 지우는 태그. summary는 "코드 보기" 같은 버튼 이름이다
     text = re.sub(r"<(style|script|summary)\b[^>]*>.*?</\1\s*>", "", text, flags=re.S | re.I)
     # HTML 소제목은 청킹 경계로 쓰이도록 마크다운 소제목으로 바꾼다
-    text = re.sub(
-        r"<h([1-6])\b[^>]*>(.*?)</h\1\s*>",
-        lambda m: f"\n{'#' * int(m.group(1))} {m.group(2).strip()}\n",
-        text, flags=re.S | re.I,
-    )
+    text = re.sub(r"<h([1-6])\b([^>]*)>(.*?)</h\1\s*>", _html_heading, text, flags=re.S | re.I)
 
     if render_liquid:
         text, n1 = re.subn(r"\{%-?.*?-?%\}", "", text, flags=re.S)

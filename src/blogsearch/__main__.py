@@ -4,8 +4,11 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from .chunking import chunk_post
 from .config import load_config
+from .e5 import passage_token_counter
 from .preprocess import preprocess_all
+from .verify import fetch_live_ids, missing_anchors
 
 
 def check(config: dict) -> int:
@@ -54,11 +57,48 @@ def preprocess(config: dict) -> int:
     return 0
 
 
+def read_jsonl(path: Path) -> list[dict]:
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(line) for line in f]
+
+
+def chunk(config: dict) -> int:
+    data = Path(config["data_dir"])
+    posts = read_jsonl(data / "processed" / "posts.jsonl")
+    count = passage_token_counter(config["models"]["small"]["repo"])
+    max_tokens = config["chunking"]["max_tokens"]
+    chunks = [c for p in posts for c in chunk_post(p, max_tokens=max_tokens, count_tokens=count)]
+    out = data / "processed" / "chunks.jsonl"
+    write_jsonl(out, chunks)
+
+    tokens = sorted(c["token_count"] for c in chunks)
+    pct = lambda q: tokens[int(q * (len(tokens) - 1))]
+    print(f"글 {len(posts)}개 -> 청크 {len(chunks)}개 -> {out}")
+    print(f"토큰 수: 최소 {tokens[0]}, 10% {pct(0.1)}, 중간 {pct(0.5)}, 90% {pct(0.9)}, 최대 {tokens[-1]} (한도 {max_tokens})")
+    print(f"50토큰 미만 청크: {sum(t < 50 for t in tokens)}개")
+    return 0
+
+
+def verify_anchors(config: dict) -> int:
+    data = Path(config["data_dir"]) / "processed"
+    posts = read_jsonl(data / "posts.jsonl")
+    chunks = read_jsonl(data / "chunks.jsonl")
+    print(f"공개 페이지 {len(posts)}개에서 소제목 id를 받아 대조합니다 ({config['blog']['site_url']})")
+    missing = missing_anchors(chunks, fetch_live_ids(posts, config["blog"]["site_url"]))
+    checked = len({(c["post_id"], c["anchor"]) for c in chunks if c["anchor"] is not None})
+    print(f"앵커 {checked}개 중 불일치 {len(missing)}개")
+    for post_id, anchor in missing:
+        print(f"  {post_id} #{anchor}")
+    return 1 if missing else 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="blogsearch")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check", help="실행 환경 점검")
     sub.add_parser("preprocess", help="블로그 글 전처리 -> data/processed/posts.jsonl")
+    sub.add_parser("chunk", help="청킹 -> data/processed/chunks.jsonl")
+    sub.add_parser("verify-anchors", help="청크의 소제목 앵커를 공개 블로그 페이지와 대조")
     args = parser.parse_args()
 
     config = load_config()
@@ -66,6 +106,10 @@ def main() -> int:
         return check(config)
     if args.command == "preprocess":
         return preprocess(config)
+    if args.command == "chunk":
+        return chunk(config)
+    if args.command == "verify-anchors":
+        return verify_anchors(config)
     return 1
 
 

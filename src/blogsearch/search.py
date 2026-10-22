@@ -3,12 +3,14 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
 from kiwipiepy import Kiwi
 from rank_bm25 import BM25Okapi
 
 from . import ollama
 from .e5 import QUERY_PREFIX, E5Embedder
 from .index import COLLECTIONS, open_client
+from .results import group_by_post, pick_related, split_by_threshold
 
 # 명사, 동사와 형용사 어간, 어근, 영어, 숫자, 한자만 남긴다. 조사, 어미, 접미사, 기호는 버린다
 KEEP_TAGS = {"NNG", "NNP", "VV", "VA", "XR", "SL", "SN", "SH"}
@@ -61,6 +63,8 @@ class Searcher:
         self.client = open_client(self.data)
         self._bm25 = None
         self._e5 = None
+        self._query_cache: dict[tuple[str, str], np.ndarray] = {}
+        self._chunks = None
 
     def embed_query(self, query: str, model: str):
         models = self.config["models"]
@@ -72,9 +76,25 @@ class Searcher:
 
     def vector(self, query: str, model: str, k: int) -> list[tuple[str, float]]:
         res = self.client.get_collection(COLLECTIONS[model]).query(
-            query_embeddings=self.embed_query(query, model), n_results=k, include=["distances"])
+            query_embeddings=self._query_vector(query, model), n_results=k, include=["distances"])
         # 코사인 거리 = 1 - 코사인 유사도
         return [(cid, 1 - d) for cid, d in zip(res["ids"][0], res["distances"][0])]
+
+    def _query_vector(self, query: str, model: str) -> np.ndarray:
+        # 하이브리드에서 유사도를 다시 계산할 때도 쓰므로, 같은 질문은 한 번만 임베딩한다
+        key = (query, model)
+        if key not in self._query_cache:
+            self._query_cache[key] = self.embed_query(query, model)
+        return self._query_cache[key]
+
+    def similarities(self, query: str, model: str, chunk_ids: list[str]) -> dict[str, float]:
+        """청크들과 질문의 코사인 유사도. 하이브리드에서 BM25만 찾은 청크에도 유사도를 붙이기 위함."""
+        res = self.client.get_collection(COLLECTIONS[model]).get(ids=chunk_ids, include=["embeddings"])
+        q = self._query_vector(query, model)[0]
+        q = q / np.linalg.norm(q)
+        vecs = np.asarray(res["embeddings"])
+        sims = vecs @ q / np.linalg.norm(vecs, axis=1)
+        return {cid: float(s) for cid, s in zip(res["ids"], sims)}
 
     def bm25(self, query: str, k: int) -> list[tuple[str, float]]:
         if self._bm25 is None:
@@ -94,3 +114,35 @@ class Searcher:
         if mode == "vector":
             return self.vector(query, model, k)
         return self.hybrid(query, model, k)
+
+    def search_posts(self, query: str, mode: str, model: str = "large") -> dict:
+        """화면 구성대로 정리한 결과: 검색 결과, 더보기, 이것도 읽어보세요 (ADR 6)."""
+        hits = self.search(query, mode, model, CANDIDATES)
+        similarity = None
+        if mode == "vector":
+            similarity = dict(hits)
+        elif mode == "hybrid":
+            similarity = self.similarities(query, model, [cid for cid, _ in hits])
+        posts = group_by_post(hits, self.chunks, similarity)
+
+        settings = self.config["results"]
+        threshold = None if mode == "bm25" else settings["threshold"][model]
+        main, more = split_by_threshold(posts, threshold)
+        related = [] if mode == "bm25" else pick_related(
+            self.related(model), main, top_k=settings["related_count"], threshold=settings["related_threshold"][model])
+        return {"main": main, "more": more[:settings["more_count"]], "related": related}
+
+    @property
+    def chunks(self) -> dict[str, dict]:
+        if self._chunks is None:
+            with open(self.data / "processed" / "chunks.jsonl", encoding="utf-8") as f:
+                self._chunks = {c["chunk_id"]: c for c in map(json.loads, f)}
+        return self._chunks
+
+    def related(self, model: str) -> dict[str, list[tuple[str, float]]]:
+        with open(related_path(self.data, model), encoding="utf-8") as f:
+            return json.load(f)
+
+
+def related_path(data_dir: Path, model: str) -> Path:
+    return data_dir / "index" / f"related_{COLLECTIONS[model].removeprefix('chunks_')}.json"

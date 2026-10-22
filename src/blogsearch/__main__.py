@@ -12,7 +12,8 @@ from .config import load_config
 from .e5 import PASSAGE_PREFIX, E5Embedder, passage_token_counter
 from .index import COLLECTIONS, open_client, posts_hash, write_collection
 from .preprocess import preprocess_all
-from .search import KEEP_TAGS, Searcher, write_bm25_tokens
+from .results import post_vectors, related_posts
+from .search import KEEP_TAGS, Searcher, related_path, write_bm25_tokens
 from .verify import fetch_live_ids, missing_anchors
 
 
@@ -84,6 +85,15 @@ def chunk(config: dict) -> int:
     return 0
 
 
+def write_related(data: Path, model: str, chunks: list[dict], vectors) -> None:
+    """이것도 읽어보세요용: 글마다 가장 비슷한 글 10개를 미리 계산해 둔다."""
+    related = related_posts(post_vectors([c["chunk_id"] for c in chunks], vectors), top_n=10)
+    out = related_path(data, model)
+    out.write_text(json.dumps(related, ensure_ascii=False), encoding="utf-8")
+    top1 = sorted(r[0][1] for r in related.values())
+    print(f"  글끼리 유사도 -> {out.name} (글마다 1위 유사도: 최소 {top1[0]:.3f}, 중간 {top1[len(top1) // 2]:.3f}, 최대 {top1[-1]:.3f})")
+
+
 def index(config: dict, parts: list[str]) -> int:
     data = Path(config["data_dir"])
     posts = {p["post_id"]: p for p in read_jsonl(data / "processed" / "posts.jsonl")}
@@ -96,6 +106,7 @@ def index(config: dict, parts: list[str]) -> int:
         vectors = ollama.embed(texts, model=models["large"]["name"], base_url=config["ollama_url"])
         print(f"{models['large']['name']}: {vectors.shape[0]}개 x {vectors.shape[1]}차원, {time.time() - started:.0f}초")
         write_collection(open_client(data), COLLECTIONS["large"], chunks, posts, vectors, models["large"]["name"])
+        write_related(data, "large", chunks, vectors)
 
     if "small" in parts:
         started = time.time()
@@ -103,6 +114,7 @@ def index(config: dict, parts: list[str]) -> int:
         vectors = e5.embed(texts, PASSAGE_PREFIX)
         print(f"{models['small']['repo']}: {vectors.shape[0]}개 x {vectors.shape[1]}차원, {time.time() - started:.0f}초")
         write_collection(open_client(data), COLLECTIONS["small"], chunks, posts, vectors, models["small"]["repo"])
+        write_related(data, "small", chunks, vectors)
 
     if "bm25" in parts:
         started = time.time()
@@ -128,15 +140,43 @@ def index(config: dict, parts: list[str]) -> int:
     return 0
 
 
-def search(config: dict, query: str, mode: str, model: str, k: int) -> int:
+def search(config: dict, query: str, mode: str, model: str, k: int, show_chunks: bool) -> int:
     data = Path(config["data_dir"])
-    chunks = {c["chunk_id"]: c for c in read_jsonl(data / "processed" / "chunks.jsonl")}
+    posts = {p["post_id"]: p for p in read_jsonl(data / "processed" / "posts.jsonl")}
+    searcher = Searcher(config)
     label = mode if mode == "bm25" else f"{mode}, {COLLECTIONS[model]}"
     print(f"[{label}] {query}")
-    for rank, (cid, score) in enumerate(Searcher(config).search(query, mode, model, k), start=1):
-        c = chunks[cid]
-        heading = " > ".join(c["heading_path"]) or "(첫머리)"
-        print(f"{rank:2}. {score:.4f}  {c['post_id']}  {heading}")
+
+    if show_chunks:
+        for rank, (cid, score) in enumerate(searcher.search(query, mode, model, k), start=1):
+            heading = " > ".join(searcher.chunks[cid]["heading_path"]) or "(첫머리)"
+            print(f"{rank:2}. {score:.4f}  {cid}  {heading}")
+        return 0
+
+    site = config["blog"]["site_url"].rstrip("/")
+
+    def line(rank, r):
+        post = posts[r["post_id"]]
+        link = site + post["url"] + (f"#{r['anchor']}" if r["anchor"] else "")
+        sim = "" if r["similarity"] is None else f" (유사도 {r['similarity']:.3f})"
+        heading = f" > {r['heading']}" if r["heading"] else ""
+        return f"{rank:2}. {post['title']}{heading}{sim}\n    {link}"
+
+    result = searcher.search_posts(query, mode, model)
+    threshold = None if mode == "bm25" else config["results"]["threshold"][model]
+    print(f"\n검색 결과" + (f" (유사도 {threshold} 이상)" if threshold is not None else ""))
+    for rank, r in enumerate(result["main"][:k], start=1):
+        print(line(rank, r))
+    if not result["main"]:
+        print("    (기준값을 넘는 글이 없습니다)")
+    if result["more"]:
+        print("\n검색 결과 더보기 (검색어와 관련도가 낮아 정확하지 않을 수 있습니다)")
+        for rank, r in enumerate(result["more"], start=1):
+            print(line(rank, r))
+    if result["related"]:
+        print(f"\n이것도 읽어보세요 ({posts[result['main'][0]['post_id']]['title']}와 비슷한 글)")
+        for post_id, score in result["related"]:
+            print(f"  - {posts[post_id]['title']} (유사도 {score:.3f})\n    {site + posts[post_id]['url']}")
     return 0
 
 
@@ -162,11 +202,12 @@ def main() -> int:
     sub.add_parser("verify-anchors", help="청크의 소제목 앵커를 공개 블로그 페이지와 대조")
     p = sub.add_parser("index", help="청크 색인 (두 모델 임베딩 -> Chroma, BM25 형태소 분석)")
     p.add_argument("parts", nargs="*", choices=["large", "small", "bm25"], help="생략하면 전부")
-    p = sub.add_parser("search", help="검색 (청크 단위)")
+    p = sub.add_parser("search", help="검색 (글 단위: 검색 결과, 더보기, 이것도 읽어보세요)")
     p.add_argument("query")
     p.add_argument("--mode", choices=["hybrid", "vector", "bm25"], default="hybrid")
     p.add_argument("--model", choices=["large", "small"], default="large", help="large: bge-m3, small: e5-small")
-    p.add_argument("-k", type=int, default=10)
+    p.add_argument("-k", type=int, default=10, help="검색 결과에 보여줄 글 수")
+    p.add_argument("--chunks", action="store_true", help="글로 묶기 전 청크 단위 결과 보기")
     args = parser.parse_args()
 
     config = load_config()
@@ -179,7 +220,7 @@ def main() -> int:
     if args.command == "index":
         return index(config, args.parts or ["large", "small", "bm25"])
     if args.command == "search":
-        return search(config, args.query, args.mode, args.model, args.k)
+        return search(config, args.query, args.mode, args.model, args.k, args.chunks)
     if args.command == "verify-anchors":
         return verify_anchors(config)
     return 1

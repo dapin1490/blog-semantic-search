@@ -16,4 +16,16 @@ models:
     repo: Xenova/multilingual-e5-small
     onnx_file: onnx/model_quantized.onnx   # 브라우저(transformers.js)가 기본으로 받는 파일
 
+results:                            # 검색 결과 화면 (ADR 6)
+  # 기준값은 벡터 유사도(코사인) 기준. 모델마다 점수 범위가 달라 따로 둔다.
+  # 아래는 M1 임시값이고 M2에서 평가셋으로 정한다.
+  threshold:                        # 이상이면 검색 결과, 미만이면 더보기
+    large: 0.55
+    small: 0.87
+  related_threshold:                # 이것도 읽어보세요 (글끼리 유사도)
+    large: 0.75
+    small: 0.95
+  related_count: 3
+  more_count: 10
+
 data_dir: /app/data

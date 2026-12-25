@@ -60,6 +60,9 @@ def write_jsonl(path: Path, rows: list[dict]) -> None:
 def preprocess(config: dict) -> int:
     blog = config["blog"]
     posts = preprocess_all(Path(blog["posts_dir"]), baseurl=blog["baseurl"], permalink=blog["permalink"])
+    if not posts:
+        print(f"[실패] {blog['posts_dir']}에 블로그 글(.md)이 없습니다. .env의 POSTS_DIR 경로를 확인하세요.")
+        return 1
     out = Path(config["data_dir"]) / "processed" / "posts.jsonl"
     write_jsonl(out, posts)
 
@@ -389,7 +392,8 @@ def main() -> int:
     p.add_argument("parts", nargs="*", choices=["large", "small", "bm25"], help="생략하면 전부")
     p = sub.add_parser("search", help="검색 (글 단위: 검색 결과, 더보기, 이것도 읽어보세요)")
     p.add_argument("query")
-    p.add_argument("--mode", choices=["hybrid", "vector", "bm25"], default="hybrid")
+    p.add_argument("--mode", choices=["hybrid", "vector", "bm25", "web"], default="hybrid",
+                   help="web: 블로그 검색 페이지와 같은 방식 (--model small과 함께)")
     p.add_argument("--model", choices=["large", "small"], default="large", help="large: bge-m3, small: e5-small")
     p.add_argument("-k", type=int, default=10, help="검색 결과에 보여줄 글 수")
     p.add_argument("--chunks", action="store_true", help="글로 묶기 전 청크 단위 결과 보기")

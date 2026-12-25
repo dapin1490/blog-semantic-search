@@ -4,7 +4,7 @@ Jekyll Chirpy 테마 블로그([새틴바우어](https://dapin1490.github.io/sat
 
 현재 블로그 검색은 글자가 일치하는 글을 최신순으로 보여줍니다. 이 프로젝트는 임베딩 기반 의미 검색을 만들고, 기존 검색과의 차이를 평가셋과 지표(Recall@5, MRR)로 비교합니다.
 
-> 상태: v1.0.0 (2026-12-25). 1~3단계 완료. 블로그의 [의미 검색](https://dapin1490.github.io/satinbower/semantic-search/) 탭에서 기존 검색과 나란히 써 볼 수 있습니다.
+> 상태: v1.0.0 (2026-12-25). 1~3단계 완료. 블로그의 [의미 검색](https://dapin1490.github.io/satinbower/semantic-search/) 탭에서 기존 검색과 나란히 써 볼 수 있습니다. 다른 Chirpy 블로그에 붙이는 방법은 [적용 가이드](docs/블로그_적용_가이드.md)에 있습니다.
 
 ---
 
@@ -24,6 +24,7 @@ Jekyll Chirpy 테마 블로그([새틴바우어](https://dapin1490.github.io/sat
 | 문서 | 내용 |
 |---|---|
 | [docs/기획.md](docs/기획.md) | 기획과 설계안 (계속 갱신하는 문서) |
+| [docs/블로그_적용_가이드.md](docs/블로그_적용_가이드.md) | **내 Chirpy 블로그에 의미 검색 붙이기** (Ollama 없이 Docker만으로) |
 | [docs/ADR/](docs/ADR/) | 주요 결정과 그 경위 |
 | [docs/TODO.md](docs/TODO.md) | 마일스톤 |
 | [docs/collaborate_convention.md](docs/collaborate_convention.md) | 커밋, 브랜치, ADR 규칙 |

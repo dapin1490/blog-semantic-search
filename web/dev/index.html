@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- 개발용 미리보기. 저장소 루트에서 정적 서버를 띄워 연다 (.claude/launch.json의 web-dev).
+     블로그에서는 _tabs/semantic-search.md가 같은 역할을 한다. 데이터는 data/(git 제외)를 쓴다 -->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>의미 검색 (개발용)</title>
+  <style>body { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; }</style>
+</head>
+<body>
+  <h1>의미 검색 (개발용)</h1>
+  <div id="ss-app"
+       data-index-url="../../data/web/index.json"
+       data-vectors-url="../../data/web/vectors.bin"
+       data-worker-url="../assets/js/semantic-search/worker.js"
+       data-search-json="../../data/search.json"
+       data-download-mb="170"></div>
+  <script type="module" src="../assets/js/semantic-search/page.js"></script>
+</body>
+</html>

@@ -17,6 +17,7 @@ METHODS = {
     "vector-small": ("vector", "small"),
     "hybrid-large": ("hybrid", "large"),
     "hybrid-small": ("hybrid", "small"),
+    "web": ("web", "small"),
 }
 LABELS = {
     "keyword": "기존 키워드 (최신순)",
@@ -25,6 +26,7 @@ LABELS = {
     "vector-small": "벡터 e5-small",
     "hybrid-large": "하이브리드 bge-m3",
     "hybrid-small": "하이브리드 e5-small",
+    "web": "블로그 배포 (ADR 10)",
 }
 
 

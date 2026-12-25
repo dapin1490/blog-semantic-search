@@ -1,5 +1,6 @@
 """검색: 벡터(모델별), BM25, 하이브리드(RRF). 결과는 청크 단위 (chunk_id, 점수) 목록."""
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -27,13 +28,37 @@ def tokenize(text: str) -> list[str]:
     return [t.form.lower() for t in _kiwi().tokenize(text) if t.tag in KEEP_TAGS]
 
 
+WORD = re.compile(r"[0-9a-zA-Z가-힣]+")
+
+
+def vocab_tokenize(text: str, vocab: set[str]) -> list[str]:
+    """브라우저용 질문 토큰화 (ADR 10). Kiwi 없이 색인 어휘에서 가장 긴 단어부터 맞춘다.
+
+    "BOM이" -> bom, "코딩테스트" -> 코딩, 테스트. 어휘에 없는 글자(조사, 어미)는 건너뛴다.
+    블로그 JS(search-core.js)와 같은 규칙이어야 한다.
+    """
+    longest = max(map(len, vocab), default=0)
+    out = []
+    for piece in WORD.findall(text.lower()):
+        i = 0
+        while i < len(piece):
+            for j in range(min(len(piece), i + longest), i, -1):
+                if piece[i:j] in vocab:
+                    out.append(piece[i:j])
+                    i = j
+                    break
+            else:
+                i += 1
+    return out
+
+
 class BM25Index:
     def __init__(self, ids: list[str], tokens: list[list[str]]):
         self.ids = ids
         self.bm25 = BM25Okapi(tokens)
 
-    def search(self, query: str, k: int) -> list[tuple[str, float]]:
-        scores = self.bm25.get_scores(tokenize(query))
+    def search(self, query: str, k: int, tokens: list[str] | None = None) -> list[tuple[str, float]]:
+        scores = self.bm25.get_scores(tokenize(query) if tokens is None else tokens)
         ranked = sorted(zip(self.ids, scores), key=lambda x: x[1], reverse=True)
         return [(cid, float(s)) for cid, s in ranked[:k] if s > 0]
 
@@ -62,6 +87,7 @@ class Searcher:
         self.data = Path(config["data_dir"])
         self.client = open_client(self.data)
         self._bm25 = None
+        self._vocab: set[str] = set()
         self._e5 = None
         self._query_cache: dict[tuple[str, str], np.ndarray] = {}
         self._chunks = None
@@ -97,24 +123,31 @@ class Searcher:
         sims = vecs @ q / np.linalg.norm(vecs, axis=1)
         return {cid: float(s) for cid, s in zip(res["ids"], sims)}
 
-    def bm25(self, query: str, k: int) -> list[tuple[str, float]]:
+    @property
+    def bm25_index(self) -> BM25Index:
         if self._bm25 is None:
             with open(self.data / "index" / "bm25_tokens.jsonl", encoding="utf-8") as f:
                 rows = [json.loads(line) for line in f]
             self._bm25 = BM25Index([r["chunk_id"] for r in rows], [r["tokens"] for r in rows])
-        return self._bm25.search(query, k)
+            self._vocab = {t for r in rows for t in r["tokens"]}
+        return self._bm25
 
-    def hybrid(self, query: str, model: str, k: int) -> list[tuple[str, float]]:
+    def bm25(self, query: str, k: int, web: bool = False) -> list[tuple[str, float]]:
+        index = self.bm25_index
+        return index.search(query, k, vocab_tokenize(query, self._vocab) if web else None)
+
+    def hybrid(self, query: str, model: str, k: int, web: bool = False) -> list[tuple[str, float]]:
         vector = [cid for cid, _ in self.vector(query, model, CANDIDATES)]
-        keyword = [cid for cid, _ in self.bm25(query, CANDIDATES)]
+        keyword = [cid for cid, _ in self.bm25(query, CANDIDATES, web)]
         return rrf([vector, keyword])[:k]
 
     def search(self, query: str, mode: str, model: str = "large", k: int = 10) -> list[tuple[str, float]]:
+        """mode: bm25, vector, hybrid, web (블로그 배포 방식: 하이브리드 + 브라우저용 질문 토큰화)."""
         if mode == "bm25":
             return self.bm25(query, k)
         if mode == "vector":
             return self.vector(query, model, k)
-        return self.hybrid(query, model, k)
+        return self.hybrid(query, model, k, web=mode == "web")
 
     def search_posts(self, query: str, mode: str, model: str = "large") -> dict:
         """화면 구성대로 정리한 결과: 검색 결과, 더보기, 이것도 읽어보세요 (ADR 6)."""
@@ -122,7 +155,7 @@ class Searcher:
         similarity = None
         if mode == "vector":
             similarity = dict(hits)
-        elif mode == "hybrid":
+        elif mode in ("hybrid", "web"):
             similarity = self.similarities(query, model, [cid for cid, _ in hits])
         posts = group_by_post(hits, self.chunks, similarity)
 

@@ -21,5 +21,19 @@ services:
     <<: *app
     entrypoint: ["pytest"]
 
+  # 블로그 검색 페이지(web/)의 JS 테스트와 Python 결과 대조. PC에 Node를 설치하지 않는다
+  #   docker compose run --rm node npm install
+  #   docker compose run --rm node npm test
+  node:
+    image: node:22-slim
+    working_dir: /app/web
+    volumes:
+      - .:/app
+      # transformers.js가 받는 e5-small 모델 파일 캐시
+      - model-cache-js:/cache
+    environment:
+      TRANSFORMERS_CACHE_DIR: /cache
+
 volumes:
   model-cache:
+  model-cache-js:

@@ -60,6 +60,9 @@ def write_jsonl(path: Path, rows: list[dict]) -> None:
 def preprocess(config: dict) -> int:
     blog = config["blog"]
     posts = preprocess_all(Path(blog["posts_dir"]), baseurl=blog["baseurl"], permalink=blog["permalink"])
+    if not posts:
+        print(f"[실패] {blog['posts_dir']}에 블로그 글(.md)이 없습니다. .env의 POSTS_DIR 경로를 확인하세요.")
+        return 1
     out = Path(config["data_dir"]) / "processed" / "posts.jsonl"
     write_jsonl(out, posts)
 

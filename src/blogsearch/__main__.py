@@ -11,6 +11,7 @@ from .answer import build_messages, cited_numbers
 from .chunking import chunk_post
 from .config import load_config
 from .e5 import PASSAGE_PREFIX, E5Embedder, passage_token_counter
+from .evalset import parse_evalset
 from .index import COLLECTIONS, open_client, posts_hash, write_collection
 from .preprocess import preprocess_all
 from .results import post_vectors, related_posts
@@ -224,6 +225,25 @@ def verify_anchors(config: dict) -> int:
     return 1 if missing else 0
 
 
+EVAL_DIR = Path(__file__).resolve().parents[2] / "eval"
+
+
+def eval_convert(config: dict) -> int:
+    rows = parse_evalset((EVAL_DIR / "평가셋.md").read_text(encoding="utf-8"))
+    out = EVAL_DIR / "questions.jsonl"
+    write_jsonl(out, rows)
+    groups = [r["group"] for r in rows]
+    print(f"질문 {len(rows)}개 -> {out} (HAE {groups.count('HAE')}, 그 외 {groups.count('other')}, 답 없음 {groups.count('unanswerable')})")
+
+    # 정답 글 이름이 실제 글과 맞는지 확인한다 (파일명 오타, 글 삭제)
+    known = {p["post_id"] for p in read_jsonl(Path(config["data_dir"]) / "processed" / "posts.jsonl")}
+    unknown = [(r["id"], p) for r in rows for p in r["core"] + r["allowed"] if p not in known]
+    for qid, post_id in unknown:
+        print(f"  [없는 글] {qid}: {post_id}")
+    print(f"정답 글 이름 확인: {'모두 있음' if not unknown else f'{len(unknown)}개 없음'}")
+    return 1 if unknown else 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="blogsearch")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -242,6 +262,7 @@ def main() -> int:
     p = sub.add_parser("ask", help="검색한 글을 근거로 로컬 LLM이 답변 (출처 링크 포함)")
     p.add_argument("question")
     p.add_argument("--model", choices=["large", "small"], default="large", help="근거 검색에 쓸 임베딩 모델")
+    sub.add_parser("eval-convert", help="평가셋 표(eval/평가셋.md) -> eval/questions.jsonl, 정답 글 이름 확인")
     args = parser.parse_args()
 
     config = load_config()
@@ -259,6 +280,8 @@ def main() -> int:
         return ask(config, args.question, args.model)
     if args.command == "verify-anchors":
         return verify_anchors(config)
+    if args.command == "eval-convert":
+        return eval_convert(config)
     return 1
 
 

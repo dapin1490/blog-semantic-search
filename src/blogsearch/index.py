@@ -6,6 +6,9 @@ import chromadb
 import numpy as np
 
 COLLECTIONS = {"large": "chunks_bge_m3", "small": "chunks_e5_small"}
+# HNSW 탐색 폭. 기본값(100)에서는 상위 50개가 정확 검색과 55문항 중 31~34문항에서 달랐고 실행마다 조금씩 바뀌었다.
+# 500이면 청크 2,461개 규모에서 정확 검색과 같다 (ADR 10). 블로그(브라우저)는 정확 검색을 한다
+EF_SEARCH = 500
 
 
 def chunk_metadata(chunk: dict, post: dict) -> dict:
@@ -34,7 +37,7 @@ def write_collection(client: chromadb.ClientAPI, name: str, chunks: list[dict], 
         client.delete_collection(name)
     collection = client.create_collection(
         name,
-        configuration={"hnsw": {"space": "cosine"}},
+        configuration={"hnsw": {"space": "cosine", "ef_search": EF_SEARCH}},
         metadata={"model": model},
         embedding_function=None,  # 벡터는 직접 넣는다. Chroma 기본 모델을 내려받지 않게
     )

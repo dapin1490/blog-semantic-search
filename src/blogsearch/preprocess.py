@@ -131,16 +131,42 @@ def _html_heading(m: re.Match) -> str:
     return f"\n{hashes} {title}{mark}\n"
 
 
-def clean_body(md: str, *, use_math: bool = False, render_liquid: bool = True) -> tuple[str, dict]:
+def _stash_fenced_code(md: str, codes: list[str]) -> tuple[str, int]:
+    """코드 블록 안쪽 글자를 codes에 빼 두고 자리 표시로 바꾼다 (기존 블로그 검색 재현용)."""
+    out, fence, block, count = [], None, [], 0
+    for line in md.split("\n"):
+        if fence is None:
+            m = FENCE_OPEN.match(line)
+            if m:
+                fence, block, count = m.group(1), [], count + 1
+            else:
+                out.append(line)
+        else:
+            m = FENCE_CLOSE.match(line)
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
+                fence = None
+                codes.append("\n".join(block))
+                out.append(f"\x00{len(codes) - 1}\x00")
+            else:
+                block.append(line)
+    return "\n".join(out), count
+
+
+def clean_body(md: str, *, use_math: bool = False, render_liquid: bool = True,
+               site_search: bool = False) -> tuple[str, dict]:
+    """site_search=True면 블로그 search.json처럼 코드 블록과 summary 글자도 남긴다 (M2 비교 기준선)."""
     removed = {"code_blocks": 0, "html_tags": 0, "liquid": 0}
     text = md.replace("\r\n", "\n")
 
-    # 코드 블록을 가장 먼저 지운다. 코드 안의 #, <태그>, [링크]가 아래 규칙에 걸리지 않게
-    text, removed["code_blocks"] = _remove_fenced_code(text)
-    text = _mark_anchors(text)
-
     # 인라인 코드는 화면에 글자 그대로 보이므로, 아래 규칙에 걸리지 않게 빼 두었다가 마지막에 되돌린다
     codes: list[str] = []
+
+    # 코드 블록을 가장 먼저 처리한다. 코드 안의 #, <태그>, [링크]가 아래 규칙에 걸리지 않게
+    if site_search:
+        text, removed["code_blocks"] = _stash_fenced_code(text, codes)
+    else:
+        text, removed["code_blocks"] = _remove_fenced_code(text)
+    text = _mark_anchors(text)
 
     def stash(m: re.Match) -> str:
         codes.append(m.group(2))
@@ -149,8 +175,9 @@ def clean_body(md: str, *, use_math: bool = False, render_liquid: bool = True) -
     text = INLINE_CODE.sub(stash, text)
 
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
-    # 안쪽까지 통째로 지우는 태그. summary는 "코드 보기" 같은 버튼 이름이다
-    text = re.sub(r"<(style|script|summary)\b[^>]*>.*?</\1\s*>", "", text, flags=re.S | re.I)
+    # 안쪽까지 통째로 지우는 태그. summary는 "코드 보기" 같은 버튼 이름이다 (Liquid strip_html은 남긴다)
+    whole = "style|script" if site_search else "style|script|summary"
+    text = re.sub(rf"<({whole})\b[^>]*>.*?</\1\s*>", "", text, flags=re.S | re.I)
     # HTML 소제목은 청킹 경계로 쓰이도록 마크다운 소제목으로 바꾼다
     text = re.sub(r"<h([1-6])\b([^>]*)>(.*?)</h\1\s*>", _html_heading, text, flags=re.S | re.I)
 

@@ -196,16 +196,18 @@ def answer_sources(config: dict, searcher: Searcher, posts: dict, question: str,
     return merge_sources(sources)
 
 
-def ask(config: dict, question: str, model: str) -> int:
+def ask(config: dict, question: str, model: str, think: bool | None) -> int:
     data = Path(config["data_dir"])
     posts = {p["post_id"]: p for p in read_jsonl(data / "processed" / "posts.jsonl")}
     sources = answer_sources(config, Searcher(config), posts, question, model)
 
     generator = config["models"]["generator"]["name"]
-    print(f"[{generator}, 근거: 하이브리드 {COLLECTIONS[model]} 상위 {len(sources)}개] {question}\n")
+    think = config["models"]["generator"].get("think", False) if think is None else think
+    mode = ", 사고 모드" if think else ""
+    print(f"[{generator}{mode}, 근거: 하이브리드 {COLLECTIONS[model]} 상위 {len(sources)}개] {question}\n")
     started, first, answer = time.time(), None, ""
     for piece in ollama.chat_stream(build_messages(question, sources), model=generator, base_url=config["ollama_url"],
-                                    think=config["models"]["generator"].get("think", False)):
+                                    think=think):
         first = first or time.time()
         answer += piece
         print(piece, end="", flush=True)
@@ -360,6 +362,8 @@ def main() -> int:
     p = sub.add_parser("ask", help="검색한 글을 근거로 로컬 LLM이 답변 (출처 링크 포함)")
     p.add_argument("question")
     p.add_argument("--model", choices=["large", "small"], default="large", help="근거 검색에 쓸 임베딩 모델")
+    p.add_argument("--think", action=argparse.BooleanOptionalAction, default=None,
+                   help="사고 모드 (느리지만 거절 판단이 나음. 생략하면 config.yaml 값)")
     sub.add_parser("eval-convert", help="평가셋 표(eval/평가셋.md) -> eval/questions.jsonl, 정답 글 이름 확인")
     p = sub.add_parser("evaluate", help="검색 방식 비교 (Recall@5, MRR@10, 관련 글 적중률) -> eval/results/retrieval.json")
     p.add_argument("methods", nargs="*", choices=list(METHODS), help="생략하면 전부")
@@ -381,7 +385,7 @@ def main() -> int:
     if args.command == "search":
         return search(config, args.query, args.mode, args.model, args.k, args.chunks)
     if args.command == "ask":
-        return ask(config, args.question, args.model)
+        return ask(config, args.question, args.model, args.think)
     if args.command == "verify-anchors":
         return verify_anchors(config)
     if args.command == "eval-convert":

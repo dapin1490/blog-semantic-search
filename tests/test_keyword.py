@@ -123,6 +123,13 @@ def test_search_records_order_and_fields():
     assert a["snippet"] == a["content"]
 
 
+def test_date_without_offset_sign_uses_site_timezone():
+    # 실제 글 하나가 "+09:00" 대신 "09:00"으로 적혀 있다. YAML은 문자열로 읽고, Jekyll은 사이트 시간대로 해석한다
+    source = POST_C.replace("2025-05-01 09:00:00 +09:00", "2022-11-13 21:01:00 09:00")
+    record = search_records([("2022-11-13-c.md", source)], baseurl="", permalink="/posts/:title/", utc_offset="+09:00")[0]
+    assert record["date"] == "2022-11-13 21:01:00 +0900"
+
+
 def test_snippet_truncated_like_liquid():
     long = POST_C.replace("본문", "가" * 250)
     record = search_records([("2025-05-01-c.md", long)], baseurl="", permalink="/posts/:title/")[0]

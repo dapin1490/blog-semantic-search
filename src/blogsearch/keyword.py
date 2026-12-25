@@ -57,7 +57,15 @@ def _visible_lines(text: str) -> str:
     return "".join(lines)
 
 
-def search_records(sources: list[tuple[str, str]], *, baseurl: str, permalink: str) -> list[dict]:
+def _post_datetime(value, utc_offset: str) -> datetime:
+    if isinstance(value, datetime):
+        return value
+    # YAML이 날짜로 읽지 못한 값. 시각까지만 읽고 사이트 시간대를 붙인다
+    return datetime.strptime(f"{str(value)[:19]} {utc_offset}", "%Y-%m-%d %H:%M:%S %z")
+
+
+def search_records(sources: list[tuple[str, str]], *, baseurl: str, permalink: str,
+                   utc_offset: str = "+00:00") -> list[dict]:
     """(posts 폴더 기준 경로, 원문) 목록 -> search.json과 같은 필드의 목록 (site.posts 순서)."""
     records = []
     for path, source in sources:
@@ -69,7 +77,7 @@ def search_records(sources: list[tuple[str, str]], *, baseurl: str, permalink: s
                              render_liquid=bool(meta.get("render_with_liquid", True)), site_search=True)
         content = _visible_lines(text)
         post_id = Path(path).stem
-        date: datetime = meta["date"]
+        date = _post_datetime(meta["date"], utc_offset)
         records.append({
             "post_id": post_id,
             "path": path,
@@ -89,6 +97,6 @@ def search_records(sources: list[tuple[str, str]], *, baseurl: str, permalink: s
     return records
 
 
-def load_records(posts_dir: Path, *, baseurl: str, permalink: str) -> list[dict]:
+def load_records(posts_dir: Path, *, baseurl: str, permalink: str, utc_offset: str) -> list[dict]:
     sources = [(str(p.relative_to(posts_dir)), p.read_text(encoding="utf-8")) for p in sorted(posts_dir.rglob("*.md"))]
-    return search_records(sources, baseurl=baseurl, permalink=permalink)
+    return search_records(sources, baseurl=baseurl, permalink=permalink, utc_offset=utc_offset)

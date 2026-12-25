@@ -5,6 +5,7 @@ blog:
   site_url: https://dapin1490.github.io
   baseurl: /satinbower
   permalink: /posts/:title/         # Chirpy 기본값. :title은 파일 이름에서 날짜를 뺀 부분
+  utc_offset: "+09:00"              # 블로그 _config.yml의 timezone(Asia/Seoul). 시간대 없는 글 날짜에 쓴다
 
 chunking:
   max_tokens: 512                   # e5-small 입력 한도 (docs/기획.md 4.3)

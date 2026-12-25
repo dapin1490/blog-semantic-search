@@ -12,6 +12,8 @@ from .chunking import chunk_post
 from .config import load_config
 from .e5 import PASSAGE_PREFIX, E5Embedder, passage_token_counter
 from .evalset import parse_evalset
+from .evaluate import LABELS, METHODS, run_all
+from .keyword import load_records
 from .index import COLLECTIONS, open_client, posts_hash, write_collection
 from .preprocess import preprocess_all
 from .results import post_vectors, related_posts
@@ -244,6 +246,35 @@ def eval_convert(config: dict) -> int:
     return 1 if unknown else 0
 
 
+def evaluate_cmd(config: dict, methods: list[str]) -> int:
+    questions = read_jsonl(EVAL_DIR / "questions.jsonl")
+    blog = config["blog"]
+    records = load_records(Path(blog["posts_dir"]), baseurl=blog["baseurl"], permalink=blog["permalink"],
+                           utc_offset=blog["utc_offset"])
+    started = time.time()
+    result = run_all(Searcher(config), records, questions, methods)
+    manifest = json.loads((Path(config["data_dir"]) / "index" / "manifest.json").read_text(encoding="utf-8"))
+    result["conditions"] = {
+        "evaluated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+        **{k: manifest[k] for k in ["posts", "chunks", "models", "chunk_max_tokens", "math_handling", "posts_hash"]},
+    }
+    out = EVAL_DIR / "results" / "retrieval.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    print(f"질문 {sum(q['group'] != 'unanswerable' for q in questions)}개, {time.time() - started:.0f}초 -> {out}")
+    print(f"\n{'방식':<22}{'Recall@5 (HAE/그 외/전체)':<28}{'MRR@10 (HAE/그 외/전체)':<28}관련 글 적중률 (전체)")
+    for m in methods:
+        s = result["methods"][m]["summary"]
+        three = lambda key: " / ".join(f"{s[g][key]:.3f}" for g in ["HAE", "other", "all"])
+        print(f"{LABELS[m]:<20}{three('recall'):<28}{three('mrr'):<28}{s['all']['related']:.3f} ({s['all']['related_n']}문항)")
+    print(f"\n{'방식':<22}질문 유형별 MRR@10 (K / P / N)")
+    for m in methods:
+        t = result["methods"][m]["by_type"]
+        print(f"{LABELS[m]:<20}" + " / ".join(f"{t[k]['mrr']:.3f} ({t[k]['n']})" for k in ["K", "P", "N"]))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="blogsearch")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -263,6 +294,8 @@ def main() -> int:
     p.add_argument("question")
     p.add_argument("--model", choices=["large", "small"], default="large", help="근거 검색에 쓸 임베딩 모델")
     sub.add_parser("eval-convert", help="평가셋 표(eval/평가셋.md) -> eval/questions.jsonl, 정답 글 이름 확인")
+    p = sub.add_parser("evaluate", help="검색 방식 비교 (Recall@5, MRR@10, 관련 글 적중률) -> eval/results/retrieval.json")
+    p.add_argument("methods", nargs="*", choices=list(METHODS), help="생략하면 전부")
     args = parser.parse_args()
 
     config = load_config()
@@ -282,6 +315,8 @@ def main() -> int:
         return verify_anchors(config)
     if args.command == "eval-convert":
         return eval_convert(config)
+    if args.command == "evaluate":
+        return evaluate_cmd(config, args.methods or list(METHODS))
     return 1
 
 

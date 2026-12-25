@@ -7,6 +7,7 @@ const config = app.dataset;
 
 document.head.append(Object.assign(document.createElement('style'), { textContent: `
   .ss-form { display: flex; gap: .5rem; margin-bottom: .5rem; }
+  .ss-form button { flex-shrink: 0; white-space: nowrap; }
   .ss-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem; }
   .ss-columns[hidden] { display: none; }
   @media (max-width: 767px) { .ss-columns { grid-template-columns: 1fr; } }

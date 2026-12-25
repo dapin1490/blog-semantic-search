@@ -4,7 +4,7 @@ Jekyll Chirpy 테마 블로그([새틴바우어](https://dapin1490.github.io/sat
 
 현재 블로그 검색은 글자가 일치하는 글을 최신순으로 보여줍니다. 이 프로젝트는 임베딩 기반 의미 검색을 만들고, 기존 검색과의 차이를 평가셋과 지표(Recall@5, MRR)로 비교합니다.
 
-> 상태: 1단계(로컬 RAG) 완료, 2단계(평가) 준비 중. 정식 릴리스 전까지 비공개 저장소입니다.
+> 상태: 2단계(평가) 완료, 3단계(블로그 배포) 준비 중. 정식 릴리스 전까지 비공개 저장소입니다.
 
 ---
 
@@ -31,6 +31,7 @@ Jekyll Chirpy 테마 블로그([새틴바우어](https://dapin1490.github.io/sat
 | [docs/notes/M1_학습_가이드.md](docs/notes/M1_학습_가이드.md) | 코드 구조를 데이터 흐름 순서로 따라가는 학습 순서와 실습 |
 | [docs/notes/필기/](docs/notes/필기/) | 학습하며 직접 쓴 필기 (복습 날짜별 파일) |
 | [eval/평가셋.md](eval/평가셋.md) | 검색 평가셋 (HAE 35, 그 외 15, 답 없는 질문 5) |
+| [eval/results/검색_비교.md](eval/results/검색_비교.md) | 2단계 평가 결과 (기존 검색, BM25, 벡터, 하이브리드 비교) |
 | [AGENTS.md](AGENTS.md) | 코딩 에이전트 작업 규칙 |
 
 ## 실행 방법
@@ -100,6 +101,7 @@ docker compose run --rm app search "설비 예측정비 도입 순서"
 docker compose run --rm app search "코딩테스트 준비" --mode bm25
 docker compose run --rm app search "코딩테스트 준비" --mode vector --model small
 docker compose run --rm app ask "현대오토에버 모빌리티 스쿨 들어가려면 코딩테스트 봐?"
+docker compose run --rm app ask "g peak peak-to-peak 변환" --think
 ```
 
 - `search`는 블로그 화면 구성대로 검색 결과, 검색 결과 더보기, 이것도 읽어보세요를 보여줍니다([ADR 6](docs/ADR/20261019-0006-blog-integration-and-result-ui.md)). 결과마다 일치한 소제목으로 가는 링크가 붙습니다.
@@ -107,9 +109,21 @@ docker compose run --rm app ask "현대오토에버 모빌리티 스쿨 들어�
     - `--model`: `large`(bge-m3, 기본), `small`(e5-small, 블로그 배포용)
     - `--chunks`: 글로 묶기 전 청크 단위 결과
 - `ask`는 하이브리드 검색 상위 5개 청크를 근거로 `qwen3:8b`가 답하고 출처 링크를 붙입니다. 로컬 전용이며 블로그에는 배포하지 않습니다.
-- 기준값과 개수는 `config.yaml`의 `results`에서 바꿉니다. 지금 기준값은 임시값이고 2단계 평가로 정합니다.
+    - `--think`: 사고 모드. 답변이 약 12초로 느려지지만 블로그에 없는 내용을 지어내거나 짧은 검색어를 거절하는 일이 줄었습니다 ([ADR 9](docs/ADR/20261225-1552-m2-evaluation-decisions.md)).
+- 기준값과 개수는 `config.yaml`의 `results`에서 바꿉니다. 기준값은 2단계 평가로 정했습니다.
 
-### 6. 테스트
+### 6. 평가
+
+```
+docker compose run --rm app eval-convert     # 평가셋 표 -> eval/questions.jsonl
+docker compose run --rm app evaluate         # 검색 방식 비교 -> eval/results/retrieval.json
+docker compose run --rm app eval-answers     # 답변 표본과 거절률 -> data/eval/답변_채점표.md
+```
+
+- `evaluate`는 기존 블로그 검색(재현), BM25, 벡터와 하이브리드(두 모델)의 Recall@5, MRR@10, 관련 글 적중률을 계산합니다. 결과 해석은 [검색 비교 결과](eval/results/검색_비교.md)에 있습니다.
+- `eval-answers`의 답변에는 블로그 글 내용이 들어가므로 git에서 제외된 `data/eval/`에 저장합니다. `--think`로 사고 모드를 켜고 비교합니다.
+
+### 7. 테스트
 
 ```
 docker compose run --rm test

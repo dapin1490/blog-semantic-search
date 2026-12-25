@@ -27,9 +27,6 @@ Jekyll Chirpy 테마 블로그([새틴바우어](https://dapin1490.github.io/sat
 | [docs/ADR/](docs/ADR/) | 주요 결정과 그 경위 |
 | [docs/TODO.md](docs/TODO.md) | 마일스톤 |
 | [docs/collaborate_convention.md](docs/collaborate_convention.md) | 커밋, 브랜치, ADR 규칙 |
-| [docs/notes/RAG_개념_정리.md](docs/notes/RAG_개념_정리.md) | RAG, 벡터 DB, 지식그래프 개념과 평가 지표 |
-| [docs/notes/M1_학습_가이드.md](docs/notes/M1_학습_가이드.md) | 코드 구조를 데이터 흐름 순서로 따라가는 학습 순서와 실습 |
-| [docs/notes/필기/](docs/notes/필기/) | 학습하며 직접 쓴 필기 (복습 날짜별 파일) |
 | [eval/평가셋.md](eval/평가셋.md) | 검색 평가셋 (HAE 35, 그 외 15, 답 없는 질문 5) |
 | [eval/results/검색_비교.md](eval/results/검색_비교.md) | 2단계 평가 결과 (기존 검색, BM25, 벡터, 하이브리드 비교) |
 | [AGENTS.md](AGENTS.md) | 코딩 에이전트 작업 규칙 |

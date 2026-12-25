@@ -1,0 +1,5944 @@
+{
+ "recall_k": 5,
+ "mrr_k": 10,
+ "methods": {
+  "keyword": {
+   "summary": {
+    "HAE": {
+     "n": 35,
+     "recall": 0.44285714285714284,
+     "mrr": 0.4523809523809524,
+     "related_n": 14,
+     "related": 0.14285714285714285
+    },
+    "other": {
+     "n": 15,
+     "recall": 0.6,
+     "mrr": 0.5666666666666667,
+     "related_n": 5,
+     "related": 0.4
+    },
+    "all": {
+     "n": 50,
+     "recall": 0.49,
+     "mrr": 0.48666666666666664,
+     "related_n": 19,
+     "related": 0.21052631578947367
+    }
+   },
+   "by_type": {
+    "K": {
+     "n": 26,
+     "recall": 0.6730769230769231,
+     "mrr": 0.6858974358974359
+    },
+    "P": {
+     "n": 16,
+     "recall": 0.125,
+     "mrr": 0.125
+    },
+    "N": {
+     "n": 8,
+     "recall": 0.625,
+     "mrr": 0.5625
+    }
+   },
+   "questions": [
+    {
+     "id": "H01",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 0.3333333333333333,
+     "first_rank": 3,
+     "related": null,
+     "top": [
+      "2025-12-22-HAE-DT-smart-prod-1",
+      "2025-12-18-HAE-intro",
+      "2025-12-18-HAE-HAE-mobility-SW-school"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H02",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H03",
+     "group": "HAE",
+     "type": "K",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": false,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H04",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": false,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H05",
+     "group": "HAE",
+     "type": "N",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H06",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-06-HAE-SF-quality-2"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H07",
+     "group": "HAE",
+     "type": "K",
+     "recall": 0.5,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-02-19-HAE-python-data-10"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H08",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-07-HAE-SF-quality-3"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H09",
+     "group": "HAE",
+     "type": "K",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H10",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H11",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-23-HAE-DT-smart-prod-2"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H12",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": false,
+     "top": [
+      "2026-01-13-HAE-CPS-PHM-4"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H13",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H14",
+     "group": "HAE",
+     "type": "K",
+     "recall": 0.5,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2025-12-31-HAE-SF-MES-4",
+      "2025-12-20-HAE-SF-intro-2"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H15",
+     "group": "HAE",
+     "type": "K",
+     "recall": 0.5,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": false,
+     "top": [
+      "2026-01-28-HAE-PHM-prj-2-1"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H16",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H17",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H18",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": false,
+     "top": [
+      "2026-01-30-HAE-PHM-prj-2-5"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H19",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-08-HAE-CPS-PHM-1"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H20",
+     "group": "HAE",
+     "type": "N",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H21",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H22",
+     "group": "HAE",
+     "type": "K",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": false,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H23",
+     "group": "HAE",
+     "type": "K",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": false,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H24",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-02-19-HAE-python-data-10",
+      "2026-02-09-HAE-python-data-5",
+      "2026-01-06-HAE-SF-quality-2"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H25",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H26",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H27",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H28",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2026-02-02-HAE-business-solution-3"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H29",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": false,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H30",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H31",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": false,
+     "top": [
+      "2026-03-30-HAE-springboot-2"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H32",
+     "group": "HAE",
+     "type": "K",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "H33",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": false,
+     "top": [
+      "2026-05-24-HAE-SFaaS-prj"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H34",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": false,
+     "top": [
+      "2026-07-21-HAE-DT-prj"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H35",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": false,
+     "top": [
+      "2026-04-08-HAE-git-1"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O01",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2022-10-02-it-avl-tree"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O02",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": false,
+     "top": [
+      "2022-12-04-it-bellman-ford"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O03",
+     "group": "other",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": false,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "O04",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-12-10-it-reinforced-learning-project"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O05",
+     "group": "other",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-03-24-it-optuna-tpe",
+      "2026-03-23-HAE-mvision-prj-6"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O06",
+     "group": "other",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "O07",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-08-17-it-ollama-mcp"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O08",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2022-12-30-daily-221230"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O09",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2024-02-26-it-osi-7-layers"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O10",
+     "group": "other",
+     "type": "N",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": false,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "O11",
+     "group": "other",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "O12",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-07-04-daily-230704"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O13",
+     "group": "other",
+     "type": "K",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    },
+    {
+     "id": "O14",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2023-08-04-it-how-to-solve",
+      "2023-07-20-it-boj-1107"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O15",
+     "group": "other",
+     "type": "K",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [],
+     "related_posts": []
+    }
+   ]
+  },
+  "bm25": {
+   "summary": {
+    "HAE": {
+     "n": 35,
+     "recall": 0.9285714285714286,
+     "mrr": 0.8333333333333334,
+     "related_n": 14,
+     "related": 1.0
+    },
+    "other": {
+     "n": 15,
+     "recall": 1.0,
+     "mrr": 0.9666666666666667,
+     "related_n": 5,
+     "related": 0.6
+    },
+    "all": {
+     "n": 50,
+     "recall": 0.95,
+     "mrr": 0.8733333333333333,
+     "related_n": 19,
+     "related": 0.8947368421052632
+    }
+   },
+   "by_type": {
+    "K": {
+     "n": 26,
+     "recall": 1.0,
+     "mrr": 0.9551282051282051
+    },
+    "P": {
+     "n": 16,
+     "recall": 0.90625,
+     "mrr": 0.7708333333333334
+    },
+    "N": {
+     "n": 8,
+     "recall": 0.875,
+     "mrr": 0.8125
+    }
+   },
+   "questions": [
+    {
+     "id": "H01",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-18-HAE-HAE-mobility-SW-school",
+      "2025-12-18-HAE-intro",
+      "2026-07-21-HAE-DT-prj",
+      "2023-06-17-daily-230617",
+      "2026-03-06-it-AR-RBM-ResNet"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H02",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-18-HAE-HAE-mobility-SW-school",
+      "2026-07-21-HAE-DT-prj",
+      "2026-01-30-HAE-business-solution-2",
+      "2025-12-18-HAE-intro",
+      "2023-06-17-daily-230617"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H03",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2025-12-31-HAE-SF-MES-3",
+      "2026-01-07-HAE-SF-quality-3",
+      "2025-12-26-HAE-SF-MES-2",
+      "2025-12-18-HAE-SF-intro-1",
+      "2026-04-27-HAE-web-prj"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H04",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2025-12-31-HAE-SF-MES-3",
+      "2025-12-24-HAE-SF-MES-1",
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2025-12-26-HAE-SF-MES-2"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H05",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-31-HAE-SF-MES-3",
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2022-12-04-it-bellman-ford",
+      "2025-12-24-HAE-SF-MES-1",
+      "2025-12-31-HAE-SF-MES-5"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H06",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-08-17-it-ollama-mcp",
+      "2024-02-26-it-osi-7-layers",
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2026-05-24-HAE-SFaaS-2"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H07",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2023-05-11-daily-230511"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H08",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-08-17-it-ollama-mcp",
+      "2026-03-26-HAE-sql-2",
+      "2025-12-31-HAE-SF-MES-4"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H09",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-06-HAE-SF-quality-2",
+      "2023-04-09-it-algorithm-dijkstra",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2022-08-27-daily-220827"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H10",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2026-04-27-HAE-docker-1",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-05-24-HAE-SFaaS-prj"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H11",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-23-HAE-DT-smart-prod-2",
+      "2026-02-23-HAE-cs-2",
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-02-26-HAE-cs-4",
+      "2026-01-14-HAE-CPS-PHM-5"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H12",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2026-02-13-HAE-python-data-9",
+      "2022-08-22-daliy-220822",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2025-12-31-HAE-SF-MES-3"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H13",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": null,
+     "top": [
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2026-02-10-HAE-python-data-6",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H14",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 0.3333333333333333,
+     "first_rank": 3,
+     "related": null,
+     "top": [
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-13-HAE-CPS-PHM-4"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H15",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-12-HAE-CPS-PHM-3"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H16",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-08-HAE-CPS-PHM-1"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H17",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-30-HAE-PHM-prj-2-2",
+      "2025-12-20-HAE-SF-intro-2",
+      "2022-03-05-it-deeplearning-data-2",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-13-HAE-CPS-PHM-4"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H18",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-30-HAE-PHM-prj-2-5",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2025-12-23-HAE-DT-smart-prod-2",
+      "2024-02-26-it-osi-7-layers"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H19",
+     "group": "HAE",
+     "type": "N",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": 19,
+     "related": true,
+     "top": [
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-12-HAE-CPS-PHM-3",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2025-12-31-HAE-SF-MES-3"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H20",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2022-09-14-it-priority-queue-heap",
+      "2024-02-23-it-git-starter",
+      "2022-09-20-it-220920-read-html",
+      "2026-02-23-HAE-cs-2"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H21",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.5,
+     "rr": 0.3333333333333333,
+     "first_rank": 3,
+     "related": null,
+     "top": [
+      "2026-01-25-HAE-PHM-prj-1-3",
+      "2026-01-28-HAE-PHM-prj-1-5",
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-06-HAE-SF-quality-2"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H22",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-25-HAE-PHM-prj-1-3",
+      "2026-02-13-HAE-python-data-9",
+      "2026-04-01-HAE-vuejs-2",
+      "2026-01-28-HAE-PHM-prj-1-5",
+      "2026-02-19-HAE-python-data-10"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H23",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-02-13-HAE-python-data-9",
+      "2026-02-12-HAE-python-data-8",
+      "2026-02-10-HAE-python-data-6",
+      "2023-03-12-it-algorithm-validation",
+      "2022-06-06-it-project-urop-3-1"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H24",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-02-09-HAE-python-data-5",
+      "2026-02-13-HAE-python-data-9",
+      "2025-12-23-HAE-DT-smart-prod-2"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H25",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-02-19-HAE-python-data-10",
+      "2026-03-06-it-AR-RBM-ResNet",
+      "2026-01-28-HAE-VibLow-master",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-02-09-HAE-python-data-5"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H26",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": null,
+     "top": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2026-02-02-HAE-business-solution-3",
+      "2022-11-14-knowledge-home-training",
+      "2025-12-18-HAE-HAE-mobility-SW-school"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H27",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": null,
+     "top": [
+      "2022-06-10-it-project-urop-3-2",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2022-09-07-knowledge-SDG-2021",
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-04-27-HAE-web-prj"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H28",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2026-02-27-HAE-mvision-sys-imp-1",
+      "2026-03-23-HAE-mvision-prj-5",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-23-HAE-mvision-prj-1"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H29",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2026-03-23-HAE-mvision-prj-1",
+      "2026-03-23-HAE-mvision-prj-3",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-23-HAE-mvision-prj-2",
+      "2026-03-24-it-siamese-elastic-dist"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H30",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-26-HAE-sql-2",
+      "2026-02-26-HAE-cs-5",
+      "2026-03-30-HAE-springboot-2",
+      "2026-03-31-HAE-springboot-3",
+      "2022-09-30-it-cpp-ds-chap01"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H31",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2026-03-31-HAE-springboot-3",
+      "2026-03-30-HAE-springboot-2",
+      "2026-03-28-HAE-springboot-1",
+      "2026-04-27-HAE-web-prj",
+      "2024-02-26-it-osi-7-layers"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H32",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-30-HAE-business-solution-2",
+      "2025-12-24-HAE-SF-MES-1",
+      "2025-12-26-HAE-SF-MES-2",
+      "2022-09-20-it-220920-read-html",
+      "2022-08-26-daily-220826"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H33",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-07-21-HAE-DT-prj",
+      "2026-03-23-HAE-mvision-prj-6",
+      "2026-03-23-HAE-mvision-prj-5",
+      "2026-01-08-HAE-CPS-PHM-1"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H34",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-07-21-HAE-DT-prj",
+      "2025-12-22-HAE-DT-smart-prod-1",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2025-12-23-HAE-DT-smart-prod-2",
+      "2023-03-01-it-immersive-content-workshop"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "H35",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-04-08-HAE-git-1",
+      "2026-03-04-git-empty-commit",
+      "2024-02-23-it-git-starter",
+      "2026-01-30-HAE-business-solution-1",
+      "2026-04-27-HAE-web-prj"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O01",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2022-10-02-it-avl-tree",
+      "2022-09-29-it-bst-rank",
+      "2022-09-04-it-data-structure-tree",
+      "2022-09-06-it-data-structure-binary-search-tree",
+      "2022-09-23-it-bin-search-tree"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O02",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2022-12-04-it-bellman-ford",
+      "2023-05-11-daily-230511",
+      "2023-04-09-it-algorithm-dijkstra",
+      "2023-05-24-daily-230524",
+      "2022-11-26-it-graph-dijkstra"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O03",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2022-03-05-it-deeplearning-data-2",
+      "2022-03-05-it-deeplearning-data-3",
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2022-10-02-it-avl-tree",
+      "2022-02-28-it-deeplearning-data-1"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O04",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-12-10-it-reinforced-learning-project",
+      "2023-09-30-daily-230930",
+      "2023-09-22-reinforce-learning-02",
+      "2023-09-14-daily-230914",
+      "2025-12-20-HAE-SF-intro-2"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O05",
+     "group": "other",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-03-24-it-optuna-tpe",
+      "2026-03-23-HAE-mvision-prj-6"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O06",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-04-01-it-mechanistic-interpretability",
+      "2021-12-09-it-deep-learning",
+      "2025-12-31-HAE-SF-MES-3",
+      "2026-02-09-HAE-python-data-5",
+      "2026-04-02-it-harness-engineering"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O07",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-08-17-it-ollama-mcp",
+      "2026-04-24-it-docker-build-blog",
+      "2026-04-27-HAE-docker-1",
+      "2026-02-23-HAE-cs-2",
+      "2026-04-27-HAE-docker-2"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O08",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2022-12-30-daily-221230",
+      "2026-08-17-it-ollama-mcp",
+      "2024-02-26-it-osi-7-layers",
+      "2023-05-24-daily-230524",
+      "2026-04-27-HAE-docker-2"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O09",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2024-02-26-it-osi-7-layers",
+      "2026-05-07-HAE-SFaaS-1",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2023-07-04-backend-internet-230704",
+      "2026-08-17-it-ollama-mcp"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O10",
+     "group": "other",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": false,
+     "top": [
+      "2023-01-01-it-leetcode-230101",
+      "2023-06-19-design-pattern-study",
+      "2026-03-24-HAE-java-2",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2026-03-04-HAE-mvision-sys-imp-3"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O11",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-04-git-empty-commit",
+      "2024-02-23-it-git-starter",
+      "2026-04-08-HAE-git-1",
+      "2026-02-27-HAE-mvision-sys-imp-1",
+      "2026-04-27-HAE-web-prj"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O12",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-07-04-daily-230704",
+      "2022-08-23-daily-220823",
+      "2023-07-07-make-github-pages",
+      "2022-09-09-daily-220909",
+      "2022-08-22-daliy-220822"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O13",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-06-17-py-exe-release",
+      "2026-02-20-HAE-cs-1",
+      "2026-04-27-HAE-docker-1",
+      "2023-01-02-chatgpt-230102",
+      "2026-04-08-HAE-vuejs-3"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O14",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": false,
+     "top": [
+      "2023-07-20-it-boj-1107",
+      "2022-09-14-it-priority-queue-heap",
+      "2023-06-23-it-boj-8979",
+      "2023-06-25-it-boj-1254",
+      "2023-06-24-it-boj-1213"
+     ],
+     "related_posts": []
+    },
+    {
+     "id": "O15",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-01-02-chatgpt-230102",
+      "2026-04-27-HAE-docker-2",
+      "2025-12-22-HAE-DT-smart-prod-1",
+      "2023-06-19-design-pattern-study",
+      "2026-02-27-HAE-mvision-sys-imp-1"
+     ],
+     "related_posts": []
+    }
+   ]
+  },
+  "vector-large": {
+   "summary": {
+    "HAE": {
+     "n": 35,
+     "recall": 0.9428571428571428,
+     "mrr": 0.8438095238095239,
+     "related_n": 14,
+     "related": 0.9285714285714286
+    },
+    "other": {
+     "n": 15,
+     "recall": 0.9333333333333333,
+     "mrr": 0.9407407407407408,
+     "related_n": 5,
+     "related": 0.8
+    },
+    "all": {
+     "n": 50,
+     "recall": 0.94,
+     "mrr": 0.8728888888888889,
+     "related_n": 19,
+     "related": 0.8947368421052632
+    }
+   },
+   "by_type": {
+    "K": {
+     "n": 26,
+     "recall": 1.0,
+     "mrr": 0.9615384615384616
+    },
+    "P": {
+     "n": 16,
+     "recall": 0.90625,
+     "mrr": 0.7625
+    },
+    "N": {
+     "n": 8,
+     "recall": 0.8125,
+     "mrr": 0.8055555555555556
+    }
+   },
+   "questions": [
+    {
+     "id": "H01",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-18-HAE-HAE-mobility-SW-school",
+      "2023-06-17-daily-230617",
+      "2023-05-04-daily-230504",
+      "2026-03-23-HAE-mvision-prj-2",
+      "2023-05-24-daily-230524"
+     ],
+     "related_posts": [
+      "2025-12-18-HAE-intro",
+      "2026-02-02-HAE-business-solution-3",
+      "2025-12-18-HAE-SF-intro-1"
+     ]
+    },
+    {
+     "id": "H02",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-18-HAE-HAE-mobility-SW-school",
+      "2025-12-18-HAE-intro",
+      "2026-07-21-HAE-DT-prj",
+      "2026-02-02-HAE-business-solution-3",
+      "2026-01-30-HAE-business-solution-1"
+     ],
+     "related_posts": [
+      "2025-12-18-HAE-SF-intro-1",
+      "2026-01-30-HAE-business-solution-2",
+      "2025-12-24-HAE-SF-MES-1"
+     ]
+    },
+    {
+     "id": "H03",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2025-12-31-HAE-SF-MES-3",
+      "2025-12-24-HAE-SF-MES-1",
+      "2026-03-06-it-AR-RBM-ResNet",
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-28-HAE-PHM-prj-2-1"
+     ],
+     "related_posts": [
+      "2025-12-26-HAE-SF-MES-2",
+      "2025-12-31-HAE-SF-MES-5",
+      "2025-12-31-HAE-SF-MES-4"
+     ]
+    },
+    {
+     "id": "H04",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2025-12-24-HAE-SF-MES-1",
+      "2025-12-31-HAE-SF-MES-3",
+      "2026-03-23-HAE-mvision-prj-5",
+      "2025-12-26-HAE-SF-MES-2",
+      "2025-12-18-HAE-SF-intro-1"
+     ],
+     "related_posts": [
+      "2025-12-31-HAE-SF-MES-5",
+      "2025-12-31-HAE-SF-MES-4",
+      "2026-01-07-HAE-SF-quality-3"
+     ]
+    },
+    {
+     "id": "H05",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-31-HAE-SF-MES-3",
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2026-02-10-HAE-python-data-6",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2025-12-31-HAE-SF-MES-5"
+     ],
+     "related_posts": [
+      "2025-12-26-HAE-SF-MES-2",
+      "2025-12-31-HAE-SF-MES-4",
+      "2025-12-24-HAE-SF-MES-1"
+     ]
+    },
+    {
+     "id": "H06",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-06-HAE-SF-quality-2",
+      "2024-02-26-it-osi-7-layers",
+      "2025-12-23-HAE-DT-smart-prod-2",
+      "2026-04-27-HAE-docker-2",
+      "2026-05-24-HAE-SFaaS-2"
+     ],
+     "related_posts": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-01-05-HAE-SF-quality-1"
+     ]
+    },
+    {
+     "id": "H07",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2025-12-20-HAE-SF-intro-2"
+     ],
+     "related_posts": [
+      "2026-01-05-HAE-SF-quality-1",
+      "2025-12-31-HAE-SF-MES-3",
+      "2025-12-26-HAE-SF-MES-2"
+     ]
+    },
+    {
+     "id": "H08",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-03-24-it-siamese-elastic-dist"
+     ],
+     "related_posts": [
+      "2026-01-06-HAE-SF-quality-2",
+      "2025-12-18-HAE-SF-intro-1",
+      "2025-12-20-HAE-SF-intro-2"
+     ]
+    },
+    {
+     "id": "H09",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-03-23-HAE-mvision-prj-5",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-03-04-HAE-mvision-sys-imp-3"
+     ],
+     "related_posts": [
+      "2025-12-18-HAE-SF-intro-1",
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-01-05-HAE-SF-quality-1"
+     ]
+    },
+    {
+     "id": "H10",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": 11,
+     "related": null,
+     "top": [
+      "2023-07-16-elastic-cloud-starter",
+      "2026-01-30-HAE-business-solution-1",
+      "2025-12-24-HAE-SF-MES-1",
+      "2026-02-02-HAE-business-solution-3",
+      "2025-12-26-HAE-SF-MES-2"
+     ],
+     "related_posts": [
+      "2023-07-14-elasticsearch-starter",
+      "2023-06-17-daily-230617",
+      "2022-08-28-it-220828-read-html"
+     ]
+    },
+    {
+     "id": "H11",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": null,
+     "top": [
+      "2026-04-27-HAE-web-prj",
+      "2025-12-23-HAE-DT-smart-prod-2",
+      "2026-02-13-HAE-python-data-9",
+      "2025-12-22-HAE-DT-smart-prod-1",
+      "2022-06-10-it-project-urop-3-2"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-business-solution-1",
+      "2023-06-07-daily-230607",
+      "2026-03-28-HAE-springboot-1"
+     ]
+    },
+    {
+     "id": "H12",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": false,
+     "top": [
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2026-02-13-HAE-python-data-9",
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2026-03-24-it-optuna-tpe",
+      "2026-01-14-HAE-CPS-PHM-5"
+     ],
+     "related_posts": [
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-12-HAE-CPS-PHM-3"
+     ]
+    },
+    {
+     "id": "H13",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.2,
+     "first_rank": 5,
+     "related": null,
+     "top": [
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2025-12-31-HAE-SF-MES-5",
+      "2026-01-14-HAE-CPS-PHM-5"
+     ],
+     "related_posts": [
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-10-HAE-CPS-PHM-2"
+     ]
+    },
+    {
+     "id": "H14",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": null,
+     "top": [
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-13-HAE-CPS-PHM-4"
+     ],
+     "related_posts": [
+      "2025-12-18-HAE-SF-intro-1",
+      "2025-12-23-HAE-DT-smart-prod-2",
+      "2026-01-07-HAE-SF-quality-3"
+     ]
+    },
+    {
+     "id": "H15",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-12-HAE-CPS-PHM-3"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-30-HAE-PHM-prj-2-3",
+      "2026-01-30-HAE-PHM-prj-2-5"
+     ]
+    },
+    {
+     "id": "H16",
+     "group": "HAE",
+     "type": "N",
+     "recall": 0.5,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2026-02-27-HAE-mvision-sys-imp-1",
+      "2022-06-10-it-project-urop-3-2",
+      "2026-01-10-HAE-CPS-PHM-2"
+     ],
+     "related_posts": [
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-14-HAE-CPS-PHM-5"
+     ]
+    },
+    {
+     "id": "H17",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-30-HAE-PHM-prj-2-2",
+      "2022-03-05-it-deeplearning-data-2",
+      "2026-02-13-HAE-python-data-9",
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-PHM-prj-2-5",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-30-HAE-PHM-prj-2-3"
+     ]
+    },
+    {
+     "id": "H18",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-30-HAE-PHM-prj-2-5",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-30-HAE-PHM-prj-2-3",
+      "2026-01-10-HAE-CPS-PHM-2"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-PHM-prj-2-2",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus"
+     ]
+    },
+    {
+     "id": "H19",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 0.3333333333333333,
+     "first_rank": 3,
+     "related": true,
+     "top": [
+      "2026-01-12-HAE-CPS-PHM-3",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-07-HAE-SF-quality-3"
+     ],
+     "related_posts": [
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-30-HAE-PHM-prj-2-3"
+     ]
+    },
+    {
+     "id": "H20",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2026-02-19-HAE-python-data-10",
+      "2026-02-05-HAE-python-data-3",
+      "2026-01-28-HAE-VibLow-master",
+      "2026-03-30-HAE-springboot-2"
+     ],
+     "related_posts": [
+      "2026-01-26-HAE-PHM-prj-1-4",
+      "2026-01-25-HAE-PHM-prj-1-3",
+      "2026-01-25-HAE-PHM-prj-1-2"
+     ]
+    },
+    {
+     "id": "H21",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.5,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2025-12-31-HAE-SF-MES-5",
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2025-12-31-HAE-SF-MES-4"
+     ],
+     "related_posts": [
+      "2026-01-26-HAE-PHM-prj-1-4",
+      "2026-01-28-HAE-PHM-prj-1-5",
+      "2026-01-25-HAE-PHM-prj-1-3"
+     ]
+    },
+    {
+     "id": "H22",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-25-HAE-PHM-prj-1-3",
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2026-01-28-HAE-PHM-prj-1-5",
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-01-26-HAE-PHM-prj-1-4"
+     ],
+     "related_posts": [
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2025-12-31-HAE-SF-MES-4",
+      "2026-01-07-HAE-SF-quality-3"
+     ]
+    },
+    {
+     "id": "H23",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-02-10-HAE-python-data-6",
+      "2026-02-13-HAE-python-data-9",
+      "2026-02-12-HAE-python-data-8",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2022-06-06-it-project-urop-3-1"
+     ],
+     "related_posts": [
+      "2026-02-09-HAE-python-data-5",
+      "2026-02-11-HAE-python-data-7",
+      "2026-02-05-HAE-python-data-3"
+     ]
+    },
+    {
+     "id": "H24",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-01-30-HAE-PHM-prj-2-3",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-03-23-HAE-mvision-prj-5"
+     ],
+     "related_posts": [
+      "2026-02-10-HAE-python-data-6",
+      "2026-02-13-HAE-python-data-9",
+      "2026-02-12-HAE-python-data-8"
+     ]
+    },
+    {
+     "id": "H25",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-02-19-HAE-python-data-10",
+      "2022-03-05-it-deeplearning-data-3",
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2022-11-02-it-bfs-and-dfs"
+     ],
+     "related_posts": [
+      "2026-02-10-HAE-python-data-6",
+      "2026-02-13-HAE-python-data-9",
+      "2026-02-12-HAE-python-data-8"
+     ]
+    },
+    {
+     "id": "H26",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": null,
+     "top": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2026-03-24-it-siamese-elastic-dist",
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2025-12-31-HAE-SF-MES-4"
+     ],
+     "related_posts": [
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-02-27-HAE-mvision-sys-imp-1",
+      "2026-03-23-HAE-mvision-prj-1"
+     ]
+    },
+    {
+     "id": "H27",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": null,
+     "top": [
+      "2026-02-27-HAE-mvision-sys-imp-1",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2026-02-02-HAE-business-solution-3"
+     ],
+     "related_posts": [
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-03-23-HAE-mvision-prj-1"
+     ]
+    },
+    {
+     "id": "H28",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2022-10-15-it-data-structure-training-project",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2022-03-05-it-deeplearning-data-2",
+      "2022-03-05-it-deeplearning-data-3"
+     ],
+     "related_posts": [
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2026-02-27-HAE-mvision-sys-imp-1"
+     ]
+    },
+    {
+     "id": "H29",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2026-03-23-HAE-mvision-prj-1",
+      "2026-03-23-HAE-mvision-prj-3",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-23-HAE-mvision-prj-2",
+      "2026-03-24-it-siamese-elastic-dist"
+     ],
+     "related_posts": [
+      "2026-03-23-HAE-mvision-prj-5",
+      "2026-03-23-HAE-mvision-prj-4",
+      "2026-03-23-HAE-mvision-prj-7"
+     ]
+    },
+    {
+     "id": "H30",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-26-HAE-sql-2",
+      "2026-03-26-HAE-sql-1",
+      "2026-02-23-HAE-cs-2",
+      "2023-05-24-daily-230524",
+      "2022-11-02-it-bfs-and-dfs"
+     ],
+     "related_posts": [
+      "2026-02-04-HAE-python-data-2",
+      "2026-02-03-HAE-python-data-1",
+      "2023-06-07-daily-230607"
+     ]
+    },
+    {
+     "id": "H31",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-03-30-HAE-springboot-2",
+      "2026-03-31-HAE-springboot-3",
+      "2026-03-28-HAE-springboot-1",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-04-01-HAE-vuejs-2"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2026-03-26-HAE-sql-1",
+      "2026-03-24-HAE-java-2"
+     ]
+    },
+    {
+     "id": "H32",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-30-HAE-business-solution-2",
+      "2025-12-22-HAE-DT-smart-prod-1",
+      "2025-12-18-HAE-SF-intro-1",
+      "2026-01-07-HAE-SF-quality-3",
+      "2025-12-23-HAE-DT-smart-prod-2"
+     ],
+     "related_posts": [
+      "2026-02-02-HAE-business-solution-3",
+      "2026-01-30-HAE-business-solution-1",
+      "2025-12-24-HAE-SF-MES-1"
+     ]
+    },
+    {
+     "id": "H33",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-07-21-HAE-DT-prj",
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2026-03-23-HAE-mvision-prj-1",
+      "2026-01-30-HAE-PHM-prj-2-3"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2026-01-07-HAE-SF-quality-3",
+      "2025-12-20-HAE-SF-intro-2"
+     ]
+    },
+    {
+     "id": "H34",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-07-21-HAE-DT-prj",
+      "2025-12-22-HAE-DT-smart-prod-1",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-02-02-HAE-business-solution-3",
+      "2025-12-23-HAE-DT-smart-prod-2"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-01-07-HAE-SF-quality-3"
+     ]
+    },
+    {
+     "id": "H35",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-04-08-HAE-git-1",
+      "2026-04-27-HAE-web-prj",
+      "2026-01-30-HAE-business-solution-1",
+      "2024-02-23-it-git-starter",
+      "2026-03-04-git-empty-commit"
+     ],
+     "related_posts": [
+      "2026-02-26-HAE-cs-5",
+      "2026-04-27-HAE-docker-2",
+      "2026-03-30-HAE-springboot-2"
+     ]
+    },
+    {
+     "id": "O01",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2022-10-02-it-avl-tree",
+      "2022-09-29-it-bst-rank",
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2022-09-04-it-data-structure-tree"
+     ],
+     "related_posts": [
+      "2022-09-06-it-data-structure-binary-search-tree",
+      "2022-09-23-it-bin-search-tree",
+      "2023-03-19-it-search-complexity"
+     ]
+    },
+    {
+     "id": "O02",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2022-12-04-it-bellman-ford",
+      "2023-05-11-daily-230511",
+      "2023-05-24-daily-230524",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2023-04-09-it-algorithm-dijkstra"
+     ],
+     "related_posts": [
+      "2022-11-26-it-graph-dijkstra",
+      "2022-01-29-it-backtracking",
+      "2023-03-19-it-search-complexity"
+     ]
+    },
+    {
+     "id": "O03",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2022-03-05-it-deeplearning-data-2",
+      "2022-09-29-it-bst-rank",
+      "2022-03-05-it-deeplearning-data-3",
+      "2022-03-07-it-compare-code",
+      "2023-12-10-it-reinforced-learning-project"
+     ],
+     "related_posts": [
+      "2022-02-28-it-deeplearning-data-1",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2021-12-09-it-deep-learning"
+     ]
+    },
+    {
+     "id": "O04",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-12-10-it-reinforced-learning-project",
+      "2023-09-30-daily-230930",
+      "2023-09-22-reinforce-learning-02",
+      "2023-09-22-daily-230922",
+      "2023-09-14-daily-230914"
+     ],
+     "related_posts": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2023-09-30-reinforce-learning-03",
+      "2023-06-07-daily-230607"
+     ]
+    },
+    {
+     "id": "O05",
+     "group": "other",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-03-24-it-optuna-tpe",
+      "2026-03-23-HAE-mvision-prj-6",
+      "2026-01-25-HAE-PHM-prj-1-3",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-28-HAE-PHM-prj-1-5"
+     ],
+     "related_posts": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-01-30-HAE-PHM-prj-2-2"
+     ]
+    },
+    {
+     "id": "O06",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-04-01-it-mechanistic-interpretability",
+      "2026-04-02-it-harness-engineering",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2021-12-09-it-deep-learning",
+      "2022-05-23-it-project-urop-1-1-dnn"
+     ],
+     "related_posts": [
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2026-03-06-it-AR-RBM-ResNet"
+     ]
+    },
+    {
+     "id": "O07",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-08-17-it-ollama-mcp",
+      "2026-04-27-HAE-docker-1",
+      "2026-04-24-it-docker-build-blog",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-04-27-HAE-docker-2"
+     ],
+     "related_posts": [
+      "2024-02-26-it-osi-7-layers",
+      "2026-04-27-HAE-web-prj",
+      "2023-05-24-daily-230524"
+     ]
+    },
+    {
+     "id": "O08",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2022-12-30-daily-221230",
+      "2026-08-17-it-ollama-mcp",
+      "2022-06-14-it-project-urop-4",
+      "2022-08-28-it-220828-read-html",
+      "2023-07-04-backend-internet-230704"
+     ],
+     "related_posts": [
+      "2022-08-30-daily-220830",
+      "2026-04-27-HAE-web-prj",
+      "2023-08-04-it-how-to-solve"
+     ]
+    },
+    {
+     "id": "O09",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2024-02-26-it-osi-7-layers",
+      "2023-07-04-backend-internet-230704",
+      "2023-06-17-daily-230617",
+      "2026-08-17-it-ollama-mcp",
+      "2023-01-03-chatgpt-230103"
+     ],
+     "related_posts": [
+      "2026-05-07-HAE-SFaaS-1",
+      "2026-04-27-HAE-web-prj",
+      "2026-03-24-HAE-java-2"
+     ]
+    },
+    {
+     "id": "O10",
+     "group": "other",
+     "type": "N",
+     "recall": 0.0,
+     "rr": 0.1111111111111111,
+     "first_rank": 9,
+     "related": false,
+     "top": [
+      "2022-05-26-it-project-urop-1-2-cnn",
+      "2023-05-04-daily-230504",
+      "2026-03-24-it-optuna-tpe",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2023-03-04-it-birthday-pair"
+     ],
+     "related_posts": [
+      "2022-05-23-it-project-urop-1-1-dnn",
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2022-06-10-it-project-urop-3-2"
+     ]
+    },
+    {
+     "id": "O11",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-04-git-empty-commit",
+      "2026-04-08-HAE-git-1",
+      "2024-02-23-it-git-starter",
+      "2026-04-27-HAE-docker-1",
+      "2023-06-25-it-boj-1254"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2026-04-27-HAE-docker-2",
+      "2022-08-30-daily-220830"
+     ]
+    },
+    {
+     "id": "O12",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-07-04-daily-230704",
+      "2022-08-25-daily-220825",
+      "2022-08-22-daliy-220822",
+      "2022-09-03-daily-220903",
+      "2022-08-23-daily-220823"
+     ],
+     "related_posts": [
+      "2022-08-30-daily-220830",
+      "2022-08-26-daily-220826",
+      "2026-04-24-it-docker-build-blog"
+     ]
+    },
+    {
+     "id": "O13",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-06-17-py-exe-release",
+      "2026-02-20-HAE-cs-1",
+      "2026-02-03-HAE-python-data-1",
+      "2022-02-06-it-quick-sort",
+      "2023-03-04-it-birthday-pair"
+     ],
+     "related_posts": [
+      "2026-02-26-HAE-cs-5",
+      "2026-02-11-HAE-python-data-7",
+      "2026-04-27-HAE-docker-1"
+     ]
+    },
+    {
+     "id": "O14",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2023-07-20-it-boj-1107",
+      "2023-06-23-it-boj-8979",
+      "2026-03-06-it-AR-RBM-ResNet",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2023-08-04-it-how-to-solve"
+     ],
+     "related_posts": [
+      "2023-07-27-it-softeer-409",
+      "2023-07-30-it-softeer-584",
+      "2023-05-11-daily-230511"
+     ]
+    },
+    {
+     "id": "O15",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-01-02-chatgpt-230102",
+      "2023-05-04-daily-230504",
+      "2026-03-24-it-optuna-tpe",
+      "2023-05-11-daily-230511",
+      "2026-03-28-HAE-springboot-1"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2026-05-07-HAE-SFaaS-1",
+      "2022-08-28-it-220828-read-html"
+     ]
+    }
+   ]
+  },
+  "vector-small": {
+   "summary": {
+    "HAE": {
+     "n": 35,
+     "recall": 0.8857142857142857,
+     "mrr": 0.7907936507936508,
+     "related_n": 14,
+     "related": 0.8571428571428571
+    },
+    "other": {
+     "n": 15,
+     "recall": 1.0,
+     "mrr": 0.9333333333333333,
+     "related_n": 5,
+     "related": 1.0
+    },
+    "all": {
+     "n": 50,
+     "recall": 0.92,
+     "mrr": 0.8335555555555555,
+     "related_n": 19,
+     "related": 0.8947368421052632
+    }
+   },
+   "by_type": {
+    "K": {
+     "n": 26,
+     "recall": 0.9807692307692307,
+     "mrr": 0.9692307692307692
+    },
+    "P": {
+     "n": 16,
+     "recall": 0.84375,
+     "mrr": 0.6236111111111111
+    },
+    "N": {
+     "n": 8,
+     "recall": 0.875,
+     "mrr": 0.8125
+    }
+   },
+   "questions": [
+    {
+     "id": "H01",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-18-HAE-HAE-mobility-SW-school",
+      "2023-06-17-daily-230617",
+      "2025-12-18-HAE-intro",
+      "2023-05-04-daily-230504",
+      "2023-05-11-daily-230511"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-business-solution-2",
+      "2023-05-03-daily-230503",
+      "2026-02-02-HAE-business-solution-3"
+     ]
+    },
+    {
+     "id": "H02",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": null,
+     "top": [
+      "2025-12-18-HAE-intro",
+      "2025-12-18-HAE-HAE-mobility-SW-school",
+      "2026-07-21-HAE-DT-prj",
+      "2023-06-17-daily-230617",
+      "2025-12-18-HAE-SF-intro-1"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-business-solution-1",
+      "2026-02-02-HAE-business-solution-3",
+      "2026-01-30-HAE-business-solution-2"
+     ]
+    },
+    {
+     "id": "H03",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2025-12-31-HAE-SF-MES-3",
+      "2026-02-27-HAE-mvision-sys-imp-1",
+      "2026-04-27-HAE-web-prj",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2025-12-18-HAE-SF-intro-1"
+     ],
+     "related_posts": [
+      "2025-12-31-HAE-SF-MES-5",
+      "2025-12-31-HAE-SF-MES-4",
+      "2025-12-26-HAE-SF-MES-2"
+     ]
+    },
+    {
+     "id": "H04",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.1111111111111111,
+     "first_rank": 9,
+     "related": false,
+     "top": [
+      "2026-03-23-HAE-mvision-prj-5",
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2025-12-31-HAE-SF-MES-4",
+      "2026-01-06-HAE-SF-quality-2",
+      "2025-12-31-HAE-SF-MES-5"
+     ],
+     "related_posts": [
+      "2026-03-23-HAE-mvision-prj-1",
+      "2026-03-23-HAE-mvision-prj-6",
+      "2026-03-04-HAE-mvision-sys-imp-3"
+     ]
+    },
+    {
+     "id": "H05",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-31-HAE-SF-MES-3",
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2025-12-31-HAE-SF-MES-5",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-02-10-HAE-python-data-6"
+     ],
+     "related_posts": [
+      "2025-12-31-HAE-SF-MES-4",
+      "2025-12-26-HAE-SF-MES-2",
+      "2025-12-24-HAE-SF-MES-1"
+     ]
+    },
+    {
+     "id": "H06",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-06-HAE-SF-quality-2",
+      "2023-03-19-it-search-complexity",
+      "2026-02-27-HAE-mvision-sys-imp-1",
+      "2023-05-11-daily-230511",
+      "2023-04-02-it-hash-and-sort"
+     ],
+     "related_posts": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-05-HAE-SF-quality-1",
+      "2025-12-31-HAE-SF-MES-5"
+     ]
+    },
+    {
+     "id": "H07",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2025-12-23-HAE-DT-smart-prod-2",
+      "2026-01-08-HAE-CPS-PHM-1"
+     ],
+     "related_posts": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-05-HAE-SF-quality-1",
+      "2025-12-31-HAE-SF-MES-5"
+     ]
+    },
+    {
+     "id": "H08",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-02-12-HAE-python-data-8",
+      "2025-12-31-HAE-SF-MES-5"
+     ],
+     "related_posts": [
+      "2026-01-06-HAE-SF-quality-2",
+      "2025-12-31-HAE-SF-MES-4",
+      "2026-01-05-HAE-SF-quality-1"
+     ]
+    },
+    {
+     "id": "H09",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-01-30-HAE-business-solution-1",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2025-12-20-HAE-SF-intro-2"
+     ],
+     "related_posts": [
+      "2025-12-31-HAE-SF-MES-4",
+      "2026-01-05-HAE-SF-quality-1",
+      "2025-12-31-HAE-SF-MES-5"
+     ]
+    },
+    {
+     "id": "H10",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [
+      "2026-02-02-HAE-business-solution-3",
+      "2026-01-30-HAE-business-solution-1",
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-04-27-HAE-web-prj",
+      "2025-12-31-HAE-SF-MES-5"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-business-solution-2",
+      "2025-12-18-HAE-intro",
+      "2025-12-24-HAE-SF-MES-1"
+     ]
+    },
+    {
+     "id": "H11",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-23-HAE-DT-smart-prod-2",
+      "2026-02-19-HAE-python-data-10",
+      "2026-04-27-HAE-web-prj",
+      "2026-02-12-HAE-python-data-8",
+      "2026-03-23-HAE-mvision-prj-5"
+     ],
+     "related_posts": [
+      "2025-12-22-HAE-DT-smart-prod-1",
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-01-08-HAE-CPS-PHM-1"
+     ]
+    },
+    {
+     "id": "H12",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": false,
+     "top": [
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2022-11-14-knowledge-home-training",
+      "2026-01-30-HAE-PHM-prj-2-5",
+      "2026-03-23-HAE-mvision-prj-3",
+      "2026-07-21-HAE-DT-prj"
+     ],
+     "related_posts": [
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-12-HAE-CPS-PHM-3"
+     ]
+    },
+    {
+     "id": "H13",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.3333333333333333,
+     "first_rank": 3,
+     "related": null,
+     "top": [
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2026-02-10-HAE-python-data-6"
+     ],
+     "related_posts": [
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2026-01-12-HAE-CPS-PHM-3"
+     ]
+    },
+    {
+     "id": "H14",
+     "group": "HAE",
+     "type": "K",
+     "recall": 0.5,
+     "rr": 0.2,
+     "first_rank": 5,
+     "related": null,
+     "top": [
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-13-HAE-CPS-PHM-4"
+     ],
+     "related_posts": [
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-12-HAE-CPS-PHM-3",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus"
+     ]
+    },
+    {
+     "id": "H15",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-12-HAE-CPS-PHM-3",
+      "2026-01-28-HAE-VibLow-master"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-30-HAE-PHM-prj-2-3",
+      "2026-01-30-HAE-PHM-prj-2-5"
+     ]
+    },
+    {
+     "id": "H16",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2023-03-07-it-leetcode-230307",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-12-HAE-CPS-PHM-3",
+      "2026-01-30-HAE-PHM-prj-2-3"
+     ]
+    },
+    {
+     "id": "H17",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-30-HAE-PHM-prj-2-2",
+      "2022-03-05-it-deeplearning-data-2",
+      "2026-02-12-HAE-python-data-8",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-03-23-HAE-mvision-prj-7"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-30-HAE-PHM-prj-2-5",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus"
+     ]
+    },
+    {
+     "id": "H18",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-30-HAE-PHM-prj-2-5",
+      "2026-01-12-HAE-CPS-PHM-3",
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-PHM-prj-2-2",
+      "2026-01-30-HAE-PHM-prj-2-3",
+      "2026-01-10-HAE-CPS-PHM-2"
+     ]
+    },
+    {
+     "id": "H19",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-12-HAE-CPS-PHM-3",
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-14-HAE-CPS-PHM-5"
+     ],
+     "related_posts": [
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2026-01-30-HAE-PHM-prj-2-4"
+     ]
+    },
+    {
+     "id": "H20",
+     "group": "HAE",
+     "type": "N",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [
+      "2026-01-30-HAE-business-solution-1",
+      "2023-05-11-daily-230511",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-03-23-HAE-mvision-prj-1"
+     ],
+     "related_posts": [
+      "2026-02-02-HAE-business-solution-3",
+      "2026-01-30-HAE-business-solution-2",
+      "2026-04-27-HAE-web-prj"
+     ]
+    },
+    {
+     "id": "H21",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.5,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": null,
+     "top": [
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-07-HAE-SF-quality-3"
+     ],
+     "related_posts": [
+      "2026-01-26-HAE-PHM-prj-1-4",
+      "2026-01-28-HAE-PHM-prj-1-5",
+      "2026-01-25-HAE-PHM-prj-1-3"
+     ]
+    },
+    {
+     "id": "H22",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-25-HAE-PHM-prj-1-3",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-28-HAE-PHM-prj-1-5",
+      "2026-01-12-HAE-CPS-PHM-3",
+      "2026-01-15-HAE-PHM-prj-1-1"
+     ],
+     "related_posts": [
+      "2026-01-26-HAE-PHM-prj-1-4",
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2026-01-30-HAE-PHM-prj-2-4"
+     ]
+    },
+    {
+     "id": "H23",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-02-13-HAE-python-data-9",
+      "2026-02-10-HAE-python-data-6",
+      "2026-02-11-HAE-python-data-7",
+      "2026-02-12-HAE-python-data-8",
+      "2023-03-04-it-birthday-pair"
+     ],
+     "related_posts": [
+      "2026-02-09-HAE-python-data-5",
+      "2026-02-07-HAE-python-data-4",
+      "2026-02-19-HAE-python-data-10"
+     ]
+    },
+    {
+     "id": "H24",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-06-HAE-SF-quality-2",
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-02-13-HAE-python-data-9",
+      "2026-01-13-HAE-CPS-PHM-4"
+     ],
+     "related_posts": [
+      "2026-02-10-HAE-python-data-6",
+      "2026-02-12-HAE-python-data-8",
+      "2026-02-09-HAE-python-data-5"
+     ]
+    },
+    {
+     "id": "H25",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-02-19-HAE-python-data-10",
+      "2026-02-13-HAE-python-data-9",
+      "2022-02-28-it-deeplearning-data-1",
+      "2022-03-05-it-deeplearning-data-3",
+      "2022-06-10-it-project-urop-3-2"
+     ],
+     "related_posts": [
+      "2026-02-10-HAE-python-data-6",
+      "2026-02-12-HAE-python-data-8",
+      "2026-02-09-HAE-python-data-5"
+     ]
+    },
+    {
+     "id": "H26",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.3333333333333333,
+     "first_rank": 3,
+     "related": null,
+     "top": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-02-02-HAE-business-solution-3",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2022-05-26-it-project-urop-1-2-cnn",
+      "2022-11-14-knowledge-home-training"
+     ],
+     "related_posts": [
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2026-02-27-HAE-mvision-sys-imp-1"
+     ]
+    },
+    {
+     "id": "H27",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.2,
+     "first_rank": 5,
+     "related": null,
+     "top": [
+      "2026-02-27-HAE-mvision-sys-imp-1",
+      "2026-03-23-HAE-mvision-prj-5",
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2023-08-04-it-how-to-solve",
+      "2026-03-04-HAE-mvision-sys-imp-3"
+     ],
+     "related_posts": [
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2026-03-23-HAE-mvision-prj-1"
+     ]
+    },
+    {
+     "id": "H28",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2026-02-27-HAE-mvision-sys-imp-1",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-02-02-HAE-business-solution-3",
+      "2025-12-22-HAE-DT-smart-prod-1"
+     ],
+     "related_posts": [
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2026-03-23-HAE-mvision-prj-1"
+     ]
+    },
+    {
+     "id": "H29",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2026-03-23-HAE-mvision-prj-1",
+      "2026-03-23-HAE-mvision-prj-3",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-24-it-siamese-elastic-dist",
+      "2026-03-23-HAE-mvision-prj-2"
+     ],
+     "related_posts": [
+      "2026-03-23-HAE-mvision-prj-4",
+      "2026-03-23-HAE-mvision-prj-6",
+      "2026-03-23-HAE-mvision-prj-7"
+     ]
+    },
+    {
+     "id": "H30",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-26-HAE-sql-2",
+      "2022-01-29-it-backtracking",
+      "2026-03-28-HAE-springboot-1",
+      "2026-01-30-HAE-business-solution-1",
+      "2026-04-02-it-harness-engineering"
+     ],
+     "related_posts": [
+      "2026-03-26-HAE-sql-1",
+      "2023-06-07-daily-230607",
+      "2026-03-24-HAE-java-2"
+     ]
+    },
+    {
+     "id": "H31",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-03-30-HAE-springboot-2",
+      "2026-03-31-HAE-springboot-3",
+      "2026-03-28-HAE-springboot-1",
+      "2026-02-02-HAE-business-solution-3",
+      "2026-01-30-HAE-business-solution-1"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2026-03-24-HAE-java-1",
+      "2026-03-24-HAE-java-2"
+     ]
+    },
+    {
+     "id": "H32",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-30-HAE-business-solution-2",
+      "2025-12-24-HAE-SF-MES-1",
+      "2026-01-07-HAE-SF-quality-3",
+      "2025-12-22-HAE-DT-smart-prod-1",
+      "2025-12-18-HAE-SF-intro-1"
+     ],
+     "related_posts": [
+      "2026-02-02-HAE-business-solution-3",
+      "2026-01-30-HAE-business-solution-1",
+      "2026-04-27-HAE-web-prj"
+     ]
+    },
+    {
+     "id": "H33",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-07-21-HAE-DT-prj",
+      "2026-03-23-HAE-mvision-prj-2",
+      "2026-03-23-HAE-mvision-prj-1",
+      "2026-03-23-HAE-mvision-prj-6"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2026-01-30-HAE-business-solution-1",
+      "2026-01-30-HAE-business-solution-2"
+     ]
+    },
+    {
+     "id": "H34",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-07-21-HAE-DT-prj",
+      "2025-12-22-HAE-DT-smart-prod-1",
+      "2025-12-23-HAE-DT-smart-prod-2",
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-05-24-HAE-SFaaS-prj"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2026-01-30-HAE-business-solution-2",
+      "2026-01-30-HAE-business-solution-1"
+     ]
+    },
+    {
+     "id": "H35",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-04-08-HAE-git-1",
+      "2026-01-30-HAE-business-solution-1",
+      "2024-02-23-it-git-starter",
+      "2026-03-04-git-empty-commit",
+      "2026-02-02-HAE-business-solution-3"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-docker-2",
+      "2026-04-27-HAE-docker-1",
+      "2022-08-30-daily-220830"
+     ]
+    },
+    {
+     "id": "O01",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2022-10-02-it-avl-tree",
+      "2022-09-29-it-bst-rank",
+      "2023-01-12-it-leetcode-230112",
+      "2023-03-19-it-search-complexity",
+      "2026-01-30-HAE-PHM-prj-2-3"
+     ],
+     "related_posts": [
+      "2022-09-04-it-data-structure-tree",
+      "2022-09-06-it-data-structure-binary-search-tree",
+      "2022-09-23-it-bin-search-tree"
+     ]
+    },
+    {
+     "id": "O02",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2022-12-04-it-bellman-ford",
+      "2023-04-09-it-algorithm-dijkstra",
+      "2023-05-24-daily-230524",
+      "2023-05-11-daily-230511",
+      "2022-11-26-it-graph-dijkstra"
+     ],
+     "related_posts": [
+      "2023-03-12-it-algorithm-validation",
+      "2022-10-16-it-info-retrieve-mid",
+      "2023-03-19-it-search-complexity"
+     ]
+    },
+    {
+     "id": "O03",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2022-03-05-it-deeplearning-data-3",
+      "2022-03-05-it-deeplearning-data-2",
+      "2023-05-11-daily-230511",
+      "2022-10-29-it-dst-project-plan",
+      "2023-03-12-it-algorithm-validation"
+     ],
+     "related_posts": [
+      "2022-02-28-it-deeplearning-data-1",
+      "2022-06-06-it-project-urop-3-1",
+      "2022-06-10-it-project-urop-3-2"
+     ]
+    },
+    {
+     "id": "O04",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-12-10-it-reinforced-learning-project",
+      "2023-09-22-daily-230922",
+      "2023-09-30-daily-230930",
+      "2023-09-22-reinforce-learning-02",
+      "2026-02-02-HAE-business-solution-3"
+     ],
+     "related_posts": [
+      "2021-12-09-it-deep-learning",
+      "2023-09-30-reinforce-learning-03",
+      "2026-03-23-HAE-mvision-prj-2"
+     ]
+    },
+    {
+     "id": "O05",
+     "group": "other",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-03-24-it-optuna-tpe",
+      "2026-03-23-HAE-mvision-prj-6",
+      "2023-06-07-daily-230607",
+      "2026-03-24-it-siamese-elastic-dist",
+      "2026-08-17-it-ollama-mcp"
+     ],
+     "related_posts": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2022-05-23-it-project-urop-1-1-dnn"
+     ]
+    },
+    {
+     "id": "O06",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-04-01-it-mechanistic-interpretability",
+      "2021-12-09-it-deep-learning",
+      "2026-03-06-it-AR-RBM-ResNet",
+      "2026-02-02-HAE-business-solution-3",
+      "2022-06-14-it-project-urop-4"
+     ],
+     "related_posts": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2026-03-06-HAE-mvision-sys-imp-4"
+     ]
+    },
+    {
+     "id": "O07",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-08-17-it-ollama-mcp",
+      "2026-04-24-it-docker-build-blog",
+      "2026-04-27-HAE-docker-1",
+      "2026-04-27-HAE-docker-2",
+      "2026-05-24-HAE-SFaaS-prj"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2023-06-07-daily-230607",
+      "2023-05-11-daily-230511"
+     ]
+    },
+    {
+     "id": "O08",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2022-12-30-daily-221230",
+      "2022-06-14-it-project-urop-4",
+      "2026-08-17-it-ollama-mcp",
+      "2022-08-30-daily-220830",
+      "2026-01-30-HAE-business-solution-1"
+     ],
+     "related_posts": [
+      "2022-09-12-daily-220912",
+      "2026-04-27-HAE-web-prj",
+      "2022-09-14-daily-220914"
+     ]
+    },
+    {
+     "id": "O09",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2024-02-26-it-osi-7-layers",
+      "2023-07-04-backend-internet-230704",
+      "2026-05-07-HAE-SFaaS-1",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-01-08-HAE-CPS-PHM-1"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-business-solution-2",
+      "2026-02-11-HAE-python-data-7",
+      "2023-06-07-daily-230607"
+     ]
+    },
+    {
+     "id": "O10",
+     "group": "other",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2023-05-04-daily-230504",
+      "2023-06-19-design-pattern-study",
+      "2023-01-01-it-leetcode-230101",
+      "2023-05-03-daily-230503",
+      "2023-05-11-daily-230511"
+     ],
+     "related_posts": [
+      "2023-06-17-daily-230617",
+      "2023-06-07-daily-230607",
+      "2023-05-24-daily-230524"
+     ]
+    },
+    {
+     "id": "O11",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-04-git-empty-commit",
+      "2026-04-08-HAE-git-1",
+      "2024-02-23-it-git-starter",
+      "2026-04-27-HAE-web-prj",
+      "2022-09-23-it-bin-search-tree"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-docker-2",
+      "2026-04-27-HAE-docker-1",
+      "2022-10-16-it-info-retrieve-mid"
+     ]
+    },
+    {
+     "id": "O12",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-07-04-daily-230704",
+      "2022-08-23-daily-220823",
+      "2022-08-22-daliy-220822",
+      "2026-04-24-it-docker-build-blog",
+      "2022-08-29-daily-220829"
+     ],
+     "related_posts": [
+      "2022-08-30-daily-220830",
+      "2022-09-03-daily-220903",
+      "2023-07-07-make-github-pages"
+     ]
+    },
+    {
+     "id": "O13",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-06-17-py-exe-release",
+      "2026-02-03-HAE-python-data-1",
+      "2026-02-02-HAE-business-solution-3",
+      "2023-01-12-it-leetcode-230112",
+      "2022-09-23-it-bin-search-tree"
+     ],
+     "related_posts": [
+      "2026-02-11-HAE-python-data-7",
+      "2022-08-30-daily-220830",
+      "2026-04-27-HAE-web-prj"
+     ]
+    },
+    {
+     "id": "O14",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2023-07-20-it-boj-1107",
+      "2023-06-23-it-boj-8979",
+      "2023-08-04-it-how-to-solve",
+      "2022-05-18-it-kadane-algorithm",
+      "2023-06-24-it-boj-1213"
+     ],
+     "related_posts": [
+      "2023-07-30-it-softeer-584",
+      "2023-03-12-it-algorithm-validation",
+      "2023-03-19-it-search-complexity"
+     ]
+    },
+    {
+     "id": "O15",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-01-02-chatgpt-230102",
+      "2026-01-30-HAE-business-solution-1",
+      "2022-12-26-it-slr-paper-reading-1",
+      "2026-02-02-HAE-business-solution-3",
+      "2026-01-14-HAE-CPS-PHM-5"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2026-03-28-HAE-springboot-1",
+      "2026-01-30-HAE-business-solution-2"
+     ]
+    }
+   ]
+  },
+  "hybrid-large": {
+   "summary": {
+    "HAE": {
+     "n": 35,
+     "recall": 0.9571428571428572,
+     "mrr": 0.8404761904761905,
+     "related_n": 14,
+     "related": 1.0
+    },
+    "other": {
+     "n": 15,
+     "recall": 1.0,
+     "mrr": 0.9666666666666667,
+     "related_n": 5,
+     "related": 0.8
+    },
+    "all": {
+     "n": 50,
+     "recall": 0.97,
+     "mrr": 0.8783333333333333,
+     "related_n": 19,
+     "related": 0.9473684210526315
+    }
+   },
+   "by_type": {
+    "K": {
+     "n": 26,
+     "recall": 1.0,
+     "mrr": 0.9551282051282051
+    },
+    "P": {
+     "n": 16,
+     "recall": 0.90625,
+     "mrr": 0.7708333333333334
+    },
+    "N": {
+     "n": 8,
+     "recall": 1.0,
+     "mrr": 0.84375
+    }
+   },
+   "questions": [
+    {
+     "id": "H01",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-18-HAE-HAE-mobility-SW-school",
+      "2023-06-17-daily-230617",
+      "2023-05-04-daily-230504",
+      "2023-05-11-daily-230511",
+      "2023-05-03-daily-230503"
+     ],
+     "related_posts": [
+      "2025-12-18-HAE-intro",
+      "2026-02-02-HAE-business-solution-3",
+      "2025-12-18-HAE-SF-intro-1"
+     ]
+    },
+    {
+     "id": "H02",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-18-HAE-HAE-mobility-SW-school",
+      "2025-12-18-HAE-intro",
+      "2026-07-21-HAE-DT-prj",
+      "2026-01-30-HAE-business-solution-2",
+      "2026-03-23-HAE-mvision-prj-2"
+     ],
+     "related_posts": [
+      "2026-02-02-HAE-business-solution-3",
+      "2025-12-18-HAE-SF-intro-1",
+      "2025-12-24-HAE-SF-MES-1"
+     ]
+    },
+    {
+     "id": "H03",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2025-12-31-HAE-SF-MES-3",
+      "2026-01-07-HAE-SF-quality-3",
+      "2025-12-24-HAE-SF-MES-1",
+      "2025-12-26-HAE-SF-MES-2",
+      "2025-12-18-HAE-SF-intro-1"
+     ],
+     "related_posts": [
+      "2025-12-31-HAE-SF-MES-5",
+      "2025-12-31-HAE-SF-MES-4",
+      "2026-01-06-HAE-SF-quality-2"
+     ]
+    },
+    {
+     "id": "H04",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2025-12-24-HAE-SF-MES-1",
+      "2025-12-31-HAE-SF-MES-3",
+      "2025-12-26-HAE-SF-MES-2",
+      "2026-03-23-HAE-mvision-prj-5",
+      "2026-01-07-HAE-SF-quality-3"
+     ],
+     "related_posts": [
+      "2025-12-31-HAE-SF-MES-5",
+      "2025-12-18-HAE-SF-intro-1",
+      "2025-12-31-HAE-SF-MES-4"
+     ]
+    },
+    {
+     "id": "H05",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-31-HAE-SF-MES-3",
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2026-02-10-HAE-python-data-6",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2025-12-24-HAE-SF-MES-1"
+     ],
+     "related_posts": [
+      "2025-12-26-HAE-SF-MES-2",
+      "2025-12-31-HAE-SF-MES-5",
+      "2025-12-31-HAE-SF-MES-4"
+     ]
+    },
+    {
+     "id": "H06",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-05-24-HAE-SFaaS-2",
+      "2026-04-27-HAE-docker-2",
+      "2024-02-26-it-osi-7-layers",
+      "2026-02-11-HAE-python-data-7"
+     ],
+     "related_posts": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-01-05-HAE-SF-quality-1"
+     ]
+    },
+    {
+     "id": "H07",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-03-04-HAE-mvision-sys-imp-3"
+     ],
+     "related_posts": [
+      "2026-02-10-HAE-python-data-6",
+      "2026-02-13-HAE-python-data-9",
+      "2026-02-12-HAE-python-data-8"
+     ]
+    },
+    {
+     "id": "H08",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-03-26-HAE-sql-2",
+      "2026-03-24-it-siamese-elastic-dist",
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2026-01-30-HAE-PHM-prj-2-2"
+     ],
+     "related_posts": [
+      "2026-01-06-HAE-SF-quality-2",
+      "2025-12-18-HAE-SF-intro-1",
+      "2025-12-20-HAE-SF-intro-2"
+     ]
+    },
+    {
+     "id": "H09",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-03-23-HAE-mvision-prj-5",
+      "2026-03-23-HAE-mvision-prj-4",
+      "2026-02-13-HAE-python-data-9"
+     ],
+     "related_posts": [
+      "2025-12-18-HAE-SF-intro-1",
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-01-05-HAE-SF-quality-1"
+     ]
+    },
+    {
+     "id": "H10",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": 21,
+     "related": null,
+     "top": [
+      "2025-12-24-HAE-SF-MES-1",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-30-HAE-business-solution-1",
+      "2026-01-08-HAE-CPS-PHM-1"
+     ],
+     "related_posts": [
+      "2025-12-26-HAE-SF-MES-2",
+      "2025-12-31-HAE-SF-MES-5",
+      "2025-12-31-HAE-SF-MES-3"
+     ]
+    },
+    {
+     "id": "H11",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-23-HAE-DT-smart-prod-2",
+      "2026-04-27-HAE-web-prj",
+      "2025-12-20-HAE-SF-intro-2",
+      "2025-12-22-HAE-DT-smart-prod-1",
+      "2026-02-19-HAE-python-data-10"
+     ],
+     "related_posts": [
+      "2025-12-18-HAE-SF-intro-1",
+      "2026-01-07-HAE-SF-quality-3",
+      "2025-12-24-HAE-SF-MES-1"
+     ]
+    },
+    {
+     "id": "H12",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2026-02-13-HAE-python-data-9",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2025-12-31-HAE-SF-MES-5",
+      "2025-12-22-HAE-DT-smart-prod-1"
+     ],
+     "related_posts": [
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-10-HAE-CPS-PHM-2"
+     ]
+    },
+    {
+     "id": "H13",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.3333333333333333,
+     "first_rank": 3,
+     "related": null,
+     "top": [
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2025-12-31-HAE-SF-MES-5"
+     ],
+     "related_posts": [
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-12-HAE-CPS-PHM-3",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus"
+     ]
+    },
+    {
+     "id": "H14",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 0.3333333333333333,
+     "first_rank": 3,
+     "related": null,
+     "top": [
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-13-HAE-CPS-PHM-4"
+     ],
+     "related_posts": [
+      "2025-12-18-HAE-SF-intro-1",
+      "2025-12-23-HAE-DT-smart-prod-2",
+      "2026-01-07-HAE-SF-quality-3"
+     ]
+    },
+    {
+     "id": "H15",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-12-HAE-CPS-PHM-3"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-30-HAE-PHM-prj-2-3",
+      "2026-01-30-HAE-PHM-prj-2-5"
+     ]
+    },
+    {
+     "id": "H16",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-02-27-HAE-mvision-sys-imp-1"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-30-HAE-PHM-prj-2-3"
+     ]
+    },
+    {
+     "id": "H17",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-30-HAE-PHM-prj-2-2",
+      "2022-03-05-it-deeplearning-data-2",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2026-02-11-HAE-python-data-7"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-PHM-prj-2-5",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-30-HAE-PHM-prj-2-3"
+     ]
+    },
+    {
+     "id": "H18",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-30-HAE-PHM-prj-2-5",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-PHM-prj-2-2",
+      "2026-01-30-HAE-PHM-prj-2-3",
+      "2026-01-28-HAE-PHM-prj-2-1"
+     ]
+    },
+    {
+     "id": "H19",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 0.25,
+     "first_rank": 4,
+     "related": true,
+     "top": [
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-12-HAE-CPS-PHM-3",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-08-HAE-CPS-PHM-1"
+     ],
+     "related_posts": [
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-30-HAE-PHM-prj-2-4"
+     ]
+    },
+    {
+     "id": "H20",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-28-HAE-VibLow-master",
+      "2023-09-30-reinforce-learning-03",
+      "2025-12-31-HAE-SF-MES-3"
+     ],
+     "related_posts": [
+      "2026-01-26-HAE-PHM-prj-1-4",
+      "2026-01-25-HAE-PHM-prj-1-3",
+      "2026-01-25-HAE-PHM-prj-1-2"
+     ]
+    },
+    {
+     "id": "H21",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.5,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": null,
+     "top": [
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2025-12-31-HAE-SF-MES-4",
+      "2026-01-25-HAE-PHM-prj-1-3",
+      "2026-01-13-HAE-CPS-PHM-4"
+     ],
+     "related_posts": [
+      "2026-01-26-HAE-PHM-prj-1-4",
+      "2026-01-28-HAE-PHM-prj-1-5",
+      "2026-01-30-HAE-PHM-prj-2-4"
+     ]
+    },
+    {
+     "id": "H22",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-25-HAE-PHM-prj-1-3",
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2026-01-28-HAE-PHM-prj-1-5",
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-02-19-HAE-python-data-10"
+     ],
+     "related_posts": [
+      "2026-01-26-HAE-PHM-prj-1-4",
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2025-12-31-HAE-SF-MES-4"
+     ]
+    },
+    {
+     "id": "H23",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-02-13-HAE-python-data-9",
+      "2026-02-10-HAE-python-data-6",
+      "2026-02-12-HAE-python-data-8",
+      "2022-06-06-it-project-urop-3-1",
+      "2023-03-04-it-birthday-pair"
+     ],
+     "related_posts": [
+      "2026-02-19-HAE-python-data-10",
+      "2026-02-11-HAE-python-data-7",
+      "2026-02-09-HAE-python-data-5"
+     ]
+    },
+    {
+     "id": "H24",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-02-13-HAE-python-data-9",
+      "2026-02-09-HAE-python-data-5"
+     ],
+     "related_posts": [
+      "2026-02-10-HAE-python-data-6",
+      "2026-02-12-HAE-python-data-8",
+      "2025-12-20-HAE-SF-intro-2"
+     ]
+    },
+    {
+     "id": "H25",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-02-19-HAE-python-data-10",
+      "2026-03-06-it-AR-RBM-ResNet",
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2026-02-13-HAE-python-data-9",
+      "2026-02-09-HAE-python-data-5"
+     ],
+     "related_posts": [
+      "2026-02-10-HAE-python-data-6",
+      "2026-02-12-HAE-python-data-8",
+      "2026-01-06-HAE-SF-quality-2"
+     ]
+    },
+    {
+     "id": "H26",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": null,
+     "top": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2026-02-27-HAE-mvision-sys-imp-1",
+      "2022-05-26-it-project-urop-1-2-cnn",
+      "2026-03-23-HAE-mvision-sys-imp-5"
+     ],
+     "related_posts": [
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-03-23-HAE-mvision-prj-1",
+      "2026-03-23-HAE-mvision-prj-2"
+     ]
+    },
+    {
+     "id": "H27",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-02-27-HAE-mvision-sys-imp-1",
+      "2026-02-02-HAE-business-solution-3",
+      "2026-03-23-HAE-mvision-prj-1",
+      "2026-03-03-HAE-mvision-sys-imp-2"
+     ],
+     "related_posts": [
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2026-03-23-HAE-mvision-prj-2"
+     ]
+    },
+    {
+     "id": "H28",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-02-27-HAE-mvision-sys-imp-1",
+      "2026-03-23-HAE-mvision-prj-5",
+      "2026-03-23-HAE-mvision-prj-3"
+     ],
+     "related_posts": [
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2026-03-23-HAE-mvision-prj-1"
+     ]
+    },
+    {
+     "id": "H29",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2026-03-23-HAE-mvision-prj-1",
+      "2026-03-23-HAE-mvision-prj-3",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-23-HAE-mvision-prj-2",
+      "2026-03-24-it-siamese-elastic-dist"
+     ],
+     "related_posts": [
+      "2026-03-23-HAE-mvision-prj-5",
+      "2026-03-23-HAE-mvision-prj-4",
+      "2026-03-23-HAE-mvision-prj-7"
+     ]
+    },
+    {
+     "id": "H30",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-26-HAE-sql-2",
+      "2023-06-19-design-pattern-study",
+      "2026-04-02-it-harness-engineering",
+      "2022-12-30-lang-ratin-221230",
+      "2026-02-20-HAE-cs-1"
+     ],
+     "related_posts": [
+      "2026-03-26-HAE-sql-1",
+      "2026-02-04-HAE-python-data-2",
+      "2026-02-03-HAE-python-data-1"
+     ]
+    },
+    {
+     "id": "H31",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2026-03-31-HAE-springboot-3",
+      "2026-03-30-HAE-springboot-2",
+      "2026-03-28-HAE-springboot-1",
+      "2026-04-01-HAE-vuejs-2",
+      "2026-04-27-HAE-web-prj"
+     ],
+     "related_posts": [
+      "2026-03-26-HAE-sql-1",
+      "2026-03-26-HAE-sql-2",
+      "2026-02-26-HAE-cs-5"
+     ]
+    },
+    {
+     "id": "H32",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-30-HAE-business-solution-2",
+      "2025-12-22-HAE-DT-smart-prod-1",
+      "2026-02-02-HAE-business-solution-3",
+      "2025-12-24-HAE-SF-MES-1",
+      "2025-12-26-HAE-SF-MES-2"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-business-solution-1",
+      "2025-12-18-HAE-SF-intro-1",
+      "2026-04-27-HAE-web-prj"
+     ]
+    },
+    {
+     "id": "H33",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-07-21-HAE-DT-prj",
+      "2026-03-23-HAE-mvision-prj-6",
+      "2026-03-23-HAE-mvision-prj-5",
+      "2026-01-13-HAE-CPS-PHM-4"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2026-01-07-HAE-SF-quality-3",
+      "2025-12-20-HAE-SF-intro-2"
+     ]
+    },
+    {
+     "id": "H34",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-07-21-HAE-DT-prj",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2025-12-22-HAE-DT-smart-prod-1",
+      "2026-02-02-HAE-business-solution-3",
+      "2025-12-23-HAE-DT-smart-prod-2"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-01-07-HAE-SF-quality-3"
+     ]
+    },
+    {
+     "id": "H35",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-04-08-HAE-git-1",
+      "2026-03-04-git-empty-commit",
+      "2026-04-27-HAE-web-prj",
+      "2024-02-23-it-git-starter",
+      "2026-01-30-HAE-business-solution-1"
+     ],
+     "related_posts": [
+      "2026-02-26-HAE-cs-5",
+      "2026-04-27-HAE-docker-2",
+      "2026-03-30-HAE-springboot-2"
+     ]
+    },
+    {
+     "id": "O01",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2022-10-02-it-avl-tree",
+      "2022-09-29-it-bst-rank",
+      "2022-09-04-it-data-structure-tree",
+      "2022-09-23-it-bin-search-tree",
+      "2026-03-04-HAE-mvision-sys-imp-3"
+     ],
+     "related_posts": [
+      "2022-09-06-it-data-structure-binary-search-tree",
+      "2023-03-19-it-search-complexity",
+      "2022-09-30-it-cpp-ds-chap01"
+     ]
+    },
+    {
+     "id": "O02",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2022-12-04-it-bellman-ford",
+      "2023-05-11-daily-230511",
+      "2023-05-24-daily-230524",
+      "2023-04-09-it-algorithm-dijkstra",
+      "2023-05-04-daily-230504"
+     ],
+     "related_posts": [
+      "2022-11-26-it-graph-dijkstra",
+      "2022-01-29-it-backtracking",
+      "2023-03-19-it-search-complexity"
+     ]
+    },
+    {
+     "id": "O03",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2022-03-05-it-deeplearning-data-2",
+      "2022-03-05-it-deeplearning-data-3",
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-03-23-HAE-mvision-prj-3",
+      "2022-06-06-it-project-urop-3-1"
+     ],
+     "related_posts": [
+      "2022-02-28-it-deeplearning-data-1",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2021-12-09-it-deep-learning"
+     ]
+    },
+    {
+     "id": "O04",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-12-10-it-reinforced-learning-project",
+      "2023-09-22-reinforce-learning-02",
+      "2023-09-30-daily-230930",
+      "2023-09-14-daily-230914",
+      "2023-09-22-daily-230922"
+     ],
+     "related_posts": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2023-09-30-reinforce-learning-03",
+      "2023-06-07-daily-230607"
+     ]
+    },
+    {
+     "id": "O05",
+     "group": "other",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-03-24-it-optuna-tpe",
+      "2026-03-23-HAE-mvision-prj-6",
+      "2026-01-25-HAE-PHM-prj-1-3",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-28-HAE-PHM-prj-1-5"
+     ],
+     "related_posts": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-01-30-HAE-PHM-prj-2-2"
+     ]
+    },
+    {
+     "id": "O06",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-04-01-it-mechanistic-interpretability",
+      "2021-12-09-it-deep-learning",
+      "2026-04-02-it-harness-engineering",
+      "2026-03-24-it-optuna-tpe",
+      "2026-03-06-it-AR-RBM-ResNet"
+     ],
+     "related_posts": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-03-23-HAE-mvision-sys-imp-5"
+     ]
+    },
+    {
+     "id": "O07",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-08-17-it-ollama-mcp",
+      "2026-04-24-it-docker-build-blog",
+      "2026-04-27-HAE-docker-1",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-02-23-HAE-cs-2"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-docker-2",
+      "2024-02-26-it-osi-7-layers",
+      "2026-04-27-HAE-web-prj"
+     ]
+    },
+    {
+     "id": "O08",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2022-12-30-daily-221230",
+      "2026-08-17-it-ollama-mcp",
+      "2022-06-14-it-project-urop-4",
+      "2023-05-24-daily-230524",
+      "2024-02-26-it-osi-7-layers"
+     ],
+     "related_posts": [
+      "2022-08-30-daily-220830",
+      "2022-08-28-it-220828-read-html",
+      "2023-07-04-backend-internet-230704"
+     ]
+    },
+    {
+     "id": "O09",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2024-02-26-it-osi-7-layers",
+      "2023-07-04-backend-internet-230704",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-08-17-it-ollama-mcp",
+      "2023-01-03-it-leetcode-230103"
+     ],
+     "related_posts": [
+      "2023-06-17-daily-230617",
+      "2026-05-07-HAE-SFaaS-1",
+      "2026-04-27-HAE-web-prj"
+     ]
+    },
+    {
+     "id": "O10",
+     "group": "other",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2023-01-01-it-leetcode-230101",
+      "2023-06-19-design-pattern-study",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2023-05-03-daily-230503",
+      "2023-05-04-daily-230504"
+     ],
+     "related_posts": [
+      "2023-01-03-it-leetcode-230103",
+      "2023-03-07-it-leetcode-230307",
+      "2026-02-04-HAE-python-data-2"
+     ]
+    },
+    {
+     "id": "O11",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-04-git-empty-commit",
+      "2024-02-23-it-git-starter",
+      "2026-04-08-HAE-git-1",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2023-06-17-py-exe-release"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2026-04-27-HAE-docker-1",
+      "2026-04-27-HAE-docker-2"
+     ]
+    },
+    {
+     "id": "O12",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-07-04-daily-230704",
+      "2022-08-23-daily-220823",
+      "2022-08-22-daliy-220822",
+      "2023-07-07-make-github-pages",
+      "2026-03-23-HAE-mvision-prj-1"
+     ],
+     "related_posts": [
+      "2022-08-30-daily-220830",
+      "2022-09-03-daily-220903",
+      "2022-08-26-daily-220826"
+     ]
+    },
+    {
+     "id": "O13",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-06-17-py-exe-release",
+      "2026-02-20-HAE-cs-1",
+      "2022-02-06-it-quick-sort",
+      "2023-03-04-it-birthday-pair",
+      "2026-04-27-HAE-docker-1"
+     ],
+     "related_posts": [
+      "2026-02-03-HAE-python-data-1",
+      "2026-02-26-HAE-cs-5",
+      "2026-02-11-HAE-python-data-7"
+     ]
+    },
+    {
+     "id": "O14",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": false,
+     "top": [
+      "2023-07-20-it-boj-1107",
+      "2023-06-23-it-boj-8979",
+      "2022-09-14-it-priority-queue-heap",
+      "2023-06-25-it-boj-1254",
+      "2023-06-24-it-boj-1213"
+     ],
+     "related_posts": [
+      "2023-07-27-it-softeer-409",
+      "2023-07-30-it-softeer-584",
+      "2023-05-11-daily-230511"
+     ]
+    },
+    {
+     "id": "O15",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-01-02-chatgpt-230102",
+      "2025-12-22-HAE-DT-smart-prod-1",
+      "2023-06-17-daily-230617",
+      "2026-04-27-HAE-docker-2",
+      "2023-05-04-daily-230504"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2026-03-28-HAE-springboot-1",
+      "2026-05-07-HAE-SFaaS-1"
+     ]
+    }
+   ]
+  },
+  "hybrid-small": {
+   "summary": {
+    "HAE": {
+     "n": 35,
+     "recall": 0.9285714285714286,
+     "mrr": 0.8328571428571429,
+     "related_n": 14,
+     "related": 0.8571428571428571
+    },
+    "other": {
+     "n": 15,
+     "recall": 1.0,
+     "mrr": 0.9333333333333333,
+     "related_n": 5,
+     "related": 1.0
+    },
+    "all": {
+     "n": 50,
+     "recall": 0.95,
+     "mrr": 0.863,
+     "related_n": 19,
+     "related": 0.8947368421052632
+    }
+   },
+   "by_type": {
+    "K": {
+     "n": 26,
+     "recall": 1.0,
+     "mrr": 0.9711538461538461
+    },
+    "P": {
+     "n": 16,
+     "recall": 0.90625,
+     "mrr": 0.74375
+    },
+    "N": {
+     "n": 8,
+     "recall": 0.875,
+     "mrr": 0.75
+    }
+   },
+   "questions": [
+    {
+     "id": "H01",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-18-HAE-HAE-mobility-SW-school",
+      "2025-12-18-HAE-intro",
+      "2023-06-17-daily-230617",
+      "2023-05-04-daily-230504",
+      "2023-05-11-daily-230511"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-business-solution-2",
+      "2023-05-03-daily-230503",
+      "2026-02-02-HAE-business-solution-3"
+     ]
+    },
+    {
+     "id": "H02",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-18-HAE-HAE-mobility-SW-school",
+      "2025-12-18-HAE-intro",
+      "2026-07-21-HAE-DT-prj",
+      "2025-12-18-HAE-SF-intro-1",
+      "2023-06-17-daily-230617"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-business-solution-2",
+      "2023-05-03-daily-230503",
+      "2026-02-02-HAE-business-solution-3"
+     ]
+    },
+    {
+     "id": "H03",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2025-12-31-HAE-SF-MES-3",
+      "2025-12-18-HAE-SF-intro-1",
+      "2026-04-27-HAE-web-prj",
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-13-HAE-CPS-PHM-4"
+     ],
+     "related_posts": [
+      "2025-12-31-HAE-SF-MES-5",
+      "2025-12-31-HAE-SF-MES-4",
+      "2025-12-26-HAE-SF-MES-2"
+     ]
+    },
+    {
+     "id": "H04",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.2,
+     "first_rank": 5,
+     "related": false,
+     "top": [
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2025-12-24-HAE-SF-MES-1",
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-03-23-HAE-mvision-prj-5",
+      "2025-12-31-HAE-SF-MES-3"
+     ],
+     "related_posts": [
+      "2026-01-26-HAE-PHM-prj-1-4",
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2026-01-28-HAE-PHM-prj-1-5"
+     ]
+    },
+    {
+     "id": "H05",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-31-HAE-SF-MES-3",
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-02-10-HAE-python-data-6",
+      "2025-12-31-HAE-SF-MES-5"
+     ],
+     "related_posts": [
+      "2025-12-31-HAE-SF-MES-4",
+      "2025-12-26-HAE-SF-MES-2",
+      "2025-12-24-HAE-SF-MES-1"
+     ]
+    },
+    {
+     "id": "H06",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-06-HAE-SF-quality-2",
+      "2024-02-26-it-osi-7-layers",
+      "2023-03-19-it-search-complexity",
+      "2026-02-27-HAE-mvision-sys-imp-1",
+      "2023-05-11-daily-230511"
+     ],
+     "related_posts": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-05-HAE-SF-quality-1",
+      "2025-12-31-HAE-SF-MES-5"
+     ]
+    },
+    {
+     "id": "H07",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-03-04-HAE-mvision-sys-imp-3"
+     ],
+     "related_posts": [
+      "2026-01-05-HAE-SF-quality-1",
+      "2025-12-31-HAE-SF-MES-5",
+      "2025-12-31-HAE-SF-MES-4"
+     ]
+    },
+    {
+     "id": "H08",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-03-26-HAE-sql-2",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2025-12-31-HAE-SF-MES-4"
+     ],
+     "related_posts": [
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-01-05-HAE-SF-quality-1",
+      "2025-12-31-HAE-SF-MES-5"
+     ]
+    },
+    {
+     "id": "H09",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-30-HAE-business-solution-1",
+      "2026-05-24-HAE-SFaaS-prj"
+     ],
+     "related_posts": [
+      "2025-12-31-HAE-SF-MES-4",
+      "2026-01-05-HAE-SF-quality-1",
+      "2025-12-31-HAE-SF-MES-5"
+     ]
+    },
+    {
+     "id": "H10",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.0,
+     "rr": 0.0,
+     "first_rank": null,
+     "related": null,
+     "top": [
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-01-30-HAE-business-solution-1",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2025-12-31-HAE-SF-MES-5",
+      "2026-01-08-HAE-CPS-PHM-1"
+     ],
+     "related_posts": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-05-HAE-SF-quality-1",
+      "2025-12-31-HAE-SF-MES-4"
+     ]
+    },
+    {
+     "id": "H11",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2025-12-23-HAE-DT-smart-prod-2",
+      "2026-04-27-HAE-web-prj",
+      "2026-02-19-HAE-python-data-10",
+      "2025-12-20-HAE-SF-intro-2",
+      "2025-12-22-HAE-DT-smart-prod-1"
+     ],
+     "related_posts": [
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2025-12-18-HAE-SF-intro-1",
+      "2026-01-07-HAE-SF-quality-3"
+     ]
+    },
+    {
+     "id": "H12",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": false,
+     "top": [
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2026-02-13-HAE-python-data-9",
+      "2022-08-29-daily-220829",
+      "2022-09-12-daily-220912",
+      "2022-11-14-knowledge-home-training"
+     ],
+     "related_posts": [
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-12-HAE-CPS-PHM-3"
+     ]
+    },
+    {
+     "id": "H13",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": null,
+     "top": [
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-02-10-HAE-python-data-6",
+      "2025-12-20-HAE-SF-intro-2"
+     ],
+     "related_posts": [
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-13-HAE-CPS-PHM-4",
+      "2026-01-12-HAE-CPS-PHM-3"
+     ]
+    },
+    {
+     "id": "H14",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 0.25,
+     "first_rank": 4,
+     "related": null,
+     "top": [
+      "2026-01-08-HAE-CPS-PHM-1",
+      "2025-12-20-HAE-SF-intro-2",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-13-HAE-CPS-PHM-4"
+     ],
+     "related_posts": [
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-12-HAE-CPS-PHM-3",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus"
+     ]
+    },
+    {
+     "id": "H15",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-12-HAE-CPS-PHM-3"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-PHM-prj-2-3",
+      "2026-01-30-HAE-PHM-prj-2-5",
+      "2026-01-14-HAE-CPS-PHM-5"
+     ]
+    },
+    {
+     "id": "H16",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2026-01-10-HAE-CPS-PHM-2",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2026-01-08-HAE-CPS-PHM-1"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-12-HAE-CPS-PHM-3",
+      "2026-01-30-HAE-PHM-prj-2-3"
+     ]
+    },
+    {
+     "id": "H17",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-30-HAE-PHM-prj-2-2",
+      "2025-12-20-HAE-SF-intro-2",
+      "2022-03-05-it-deeplearning-data-2",
+      "2022-06-02-it-project-urop-2-2",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-30-HAE-PHM-prj-2-5",
+      "2026-01-10-HAE-CPS-PHM-2"
+     ]
+    },
+    {
+     "id": "H18",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-30-HAE-PHM-prj-2-5",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-12-HAE-CPS-PHM-3",
+      "2026-01-13-HAE-CPS-PHM-4-1-plus",
+      "2026-01-08-HAE-CPS-PHM-1"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-PHM-prj-2-2",
+      "2026-01-30-HAE-PHM-prj-2-3",
+      "2026-01-10-HAE-CPS-PHM-2"
+     ]
+    },
+    {
+     "id": "H19",
+     "group": "HAE",
+     "type": "N",
+     "recall": 0.0,
+     "rr": 0.16666666666666666,
+     "first_rank": 6,
+     "related": true,
+     "top": [
+      "2026-01-07-HAE-SF-quality-3",
+      "2026-01-14-HAE-CPS-PHM-5",
+      "2026-01-12-HAE-CPS-PHM-3",
+      "2025-12-24-HAE-SF-MES-1",
+      "2026-01-08-HAE-CPS-PHM-1"
+     ],
+     "related_posts": [
+      "2026-01-06-HAE-SF-quality-2",
+      "2025-12-31-HAE-SF-MES-4",
+      "2026-01-05-HAE-SF-quality-1"
+     ]
+    },
+    {
+     "id": "H20",
+     "group": "HAE",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 0.3333333333333333,
+     "first_rank": 3,
+     "related": null,
+     "top": [
+      "2026-03-30-HAE-springboot-2",
+      "2026-01-30-HAE-business-solution-1",
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2023-05-11-daily-230511",
+      "2022-09-14-it-priority-queue-heap"
+     ],
+     "related_posts": [
+      "2026-03-31-HAE-springboot-3",
+      "2026-03-28-HAE-springboot-1",
+      "2026-04-27-HAE-web-prj"
+     ]
+    },
+    {
+     "id": "H21",
+     "group": "HAE",
+     "type": "P",
+     "recall": 0.5,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2026-01-28-HAE-PHM-prj-1-5",
+      "2026-01-14-HAE-CPS-PHM-5"
+     ],
+     "related_posts": [
+      "2026-01-26-HAE-PHM-prj-1-4",
+      "2026-01-25-HAE-PHM-prj-1-3",
+      "2026-01-30-HAE-PHM-prj-2-4"
+     ]
+    },
+    {
+     "id": "H22",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-01-25-HAE-PHM-prj-1-3",
+      "2026-01-28-HAE-PHM-prj-1-5",
+      "2026-01-25-HAE-PHM-prj-1-2",
+      "2026-01-26-HAE-PHM-prj-1-4",
+      "2026-02-19-HAE-python-data-10"
+     ],
+     "related_posts": [
+      "2026-01-15-HAE-PHM-prj-1-1",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-01-14-HAE-CPS-PHM-5"
+     ]
+    },
+    {
+     "id": "H23",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-02-13-HAE-python-data-9",
+      "2026-02-10-HAE-python-data-6",
+      "2026-02-12-HAE-python-data-8",
+      "2023-03-12-it-algorithm-validation",
+      "2023-03-04-it-birthday-pair"
+     ],
+     "related_posts": [
+      "2026-02-11-HAE-python-data-7",
+      "2026-02-09-HAE-python-data-5",
+      "2026-02-07-HAE-python-data-4"
+     ]
+    },
+    {
+     "id": "H24",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-02-19-HAE-python-data-10",
+      "2026-01-06-HAE-SF-quality-2",
+      "2026-02-09-HAE-python-data-5",
+      "2026-01-30-HAE-PHM-prj-2-4",
+      "2026-02-13-HAE-python-data-9"
+     ],
+     "related_posts": [
+      "2026-02-10-HAE-python-data-6",
+      "2026-02-12-HAE-python-data-8",
+      "2026-02-11-HAE-python-data-7"
+     ]
+    },
+    {
+     "id": "H25",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-02-19-HAE-python-data-10",
+      "2026-02-13-HAE-python-data-9",
+      "2026-02-10-HAE-python-data-6",
+      "2026-01-07-HAE-SF-quality-3",
+      "2022-02-28-it-deeplearning-data-1"
+     ],
+     "related_posts": [
+      "2026-02-12-HAE-python-data-8",
+      "2026-02-09-HAE-python-data-5",
+      "2026-02-11-HAE-python-data-7"
+     ]
+    },
+    {
+     "id": "H26",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.2,
+     "first_rank": 5,
+     "related": null,
+     "top": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-02-02-HAE-business-solution-3",
+      "2022-11-14-knowledge-home-training",
+      "2022-05-26-it-project-urop-1-2-cnn",
+      "2026-03-03-HAE-mvision-sys-imp-2"
+     ],
+     "related_posts": [
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2026-02-27-HAE-mvision-sys-imp-1"
+     ]
+    },
+    {
+     "id": "H27",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-02-27-HAE-mvision-sys-imp-1",
+      "2025-12-20-HAE-SF-intro-2",
+      "2023-08-04-it-how-to-solve",
+      "2026-03-06-HAE-mvision-sys-imp-4"
+     ],
+     "related_posts": [
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2026-03-23-HAE-mvision-prj-2"
+     ]
+    },
+    {
+     "id": "H28",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2026-02-27-HAE-mvision-sys-imp-1",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-23-HAE-mvision-prj-4",
+      "2026-02-02-HAE-business-solution-3"
+     ],
+     "related_posts": [
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2026-03-03-HAE-mvision-sys-imp-2",
+      "2026-03-23-HAE-mvision-prj-1"
+     ]
+    },
+    {
+     "id": "H29",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2026-03-23-HAE-mvision-prj-1",
+      "2026-03-23-HAE-mvision-prj-3",
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-24-it-siamese-elastic-dist",
+      "2026-03-23-HAE-mvision-prj-2"
+     ],
+     "related_posts": [
+      "2026-03-23-HAE-mvision-prj-4",
+      "2026-03-23-HAE-mvision-prj-6",
+      "2026-03-23-HAE-mvision-prj-7"
+     ]
+    },
+    {
+     "id": "H30",
+     "group": "HAE",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-26-HAE-sql-2",
+      "2026-04-02-it-harness-engineering",
+      "2026-01-28-HAE-VibLow-master",
+      "2023-08-04-it-how-to-solve",
+      "2022-01-29-it-backtracking"
+     ],
+     "related_posts": [
+      "2026-03-26-HAE-sql-1",
+      "2023-06-07-daily-230607",
+      "2026-03-24-HAE-java-2"
+     ]
+    },
+    {
+     "id": "H31",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-03-30-HAE-springboot-2",
+      "2026-03-31-HAE-springboot-3",
+      "2026-03-28-HAE-springboot-1",
+      "2026-02-02-HAE-business-solution-3",
+      "2026-01-30-HAE-business-solution-1"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2026-03-24-HAE-java-1",
+      "2026-03-24-HAE-java-2"
+     ]
+    },
+    {
+     "id": "H32",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-01-30-HAE-business-solution-2",
+      "2025-12-22-HAE-DT-smart-prod-1",
+      "2025-12-26-HAE-SF-MES-2",
+      "2025-12-18-HAE-SF-intro-1",
+      "2026-01-07-HAE-SF-quality-3"
+     ],
+     "related_posts": [
+      "2026-02-02-HAE-business-solution-3",
+      "2026-01-30-HAE-business-solution-1",
+      "2026-04-27-HAE-web-prj"
+     ]
+    },
+    {
+     "id": "H33",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-07-21-HAE-DT-prj",
+      "2026-03-23-HAE-mvision-prj-6",
+      "2026-03-23-HAE-mvision-prj-5",
+      "2026-03-23-HAE-mvision-prj-2"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2026-01-30-HAE-business-solution-1",
+      "2026-01-30-HAE-business-solution-2"
+     ]
+    },
+    {
+     "id": "H34",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-07-21-HAE-DT-prj",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2025-12-22-HAE-DT-smart-prod-1",
+      "2025-12-23-HAE-DT-smart-prod-2",
+      "2026-01-07-HAE-SF-quality-3"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2026-01-30-HAE-business-solution-2",
+      "2026-01-30-HAE-business-solution-1"
+     ]
+    },
+    {
+     "id": "H35",
+     "group": "HAE",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-04-08-HAE-git-1",
+      "2026-03-04-git-empty-commit",
+      "2026-01-30-HAE-business-solution-1",
+      "2024-02-23-it-git-starter",
+      "2026-04-27-HAE-web-prj"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-docker-2",
+      "2026-04-27-HAE-docker-1",
+      "2022-08-30-daily-220830"
+     ]
+    },
+    {
+     "id": "O01",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2022-10-02-it-avl-tree",
+      "2022-09-29-it-bst-rank",
+      "2026-01-28-HAE-PHM-prj-2-1",
+      "2022-09-04-it-data-structure-tree",
+      "2022-09-14-it-priority-queue-heap"
+     ],
+     "related_posts": [
+      "2022-09-06-it-data-structure-binary-search-tree",
+      "2022-09-23-it-bin-search-tree",
+      "2023-03-19-it-search-complexity"
+     ]
+    },
+    {
+     "id": "O02",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2022-12-04-it-bellman-ford",
+      "2023-05-11-daily-230511",
+      "2023-05-24-daily-230524",
+      "2023-04-09-it-algorithm-dijkstra",
+      "2022-11-26-it-graph-dijkstra"
+     ],
+     "related_posts": [
+      "2023-03-12-it-algorithm-validation",
+      "2022-10-16-it-info-retrieve-mid",
+      "2023-03-19-it-search-complexity"
+     ]
+    },
+    {
+     "id": "O03",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2022-03-05-it-deeplearning-data-3",
+      "2022-03-05-it-deeplearning-data-2",
+      "2023-05-11-daily-230511",
+      "2022-06-06-it-project-urop-3-1",
+      "2026-03-06-HAE-mvision-sys-imp-4"
+     ],
+     "related_posts": [
+      "2022-02-28-it-deeplearning-data-1",
+      "2022-06-10-it-project-urop-3-2",
+      "2022-03-07-it-compare-code"
+     ]
+    },
+    {
+     "id": "O04",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-12-10-it-reinforced-learning-project",
+      "2023-09-30-daily-230930",
+      "2023-09-22-reinforce-learning-02",
+      "2023-09-22-daily-230922",
+      "2023-09-14-daily-230914"
+     ],
+     "related_posts": [
+      "2021-12-09-it-deep-learning",
+      "2023-09-30-reinforce-learning-03",
+      "2026-03-23-HAE-mvision-prj-2"
+     ]
+    },
+    {
+     "id": "O05",
+     "group": "other",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2026-03-24-it-optuna-tpe",
+      "2026-03-23-HAE-mvision-prj-6",
+      "2023-06-07-daily-230607",
+      "2026-03-24-it-siamese-elastic-dist",
+      "2026-08-17-it-ollama-mcp"
+     ],
+     "related_posts": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-06-HAE-mvision-sys-imp-4",
+      "2022-05-23-it-project-urop-1-1-dnn"
+     ]
+    },
+    {
+     "id": "O06",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-04-01-it-mechanistic-interpretability",
+      "2021-12-09-it-deep-learning",
+      "2026-04-02-it-harness-engineering",
+      "2026-03-23-HAE-mvision-prj-6",
+      "2025-12-31-HAE-SF-MES-3"
+     ],
+     "related_posts": [
+      "2026-03-04-HAE-mvision-sys-imp-3",
+      "2026-03-23-HAE-mvision-sys-imp-5",
+      "2026-03-06-HAE-mvision-sys-imp-4"
+     ]
+    },
+    {
+     "id": "O07",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-08-17-it-ollama-mcp",
+      "2026-04-24-it-docker-build-blog",
+      "2026-04-27-HAE-docker-1",
+      "2026-04-27-HAE-docker-2",
+      "2026-02-23-HAE-cs-2"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2023-06-07-daily-230607",
+      "2023-05-11-daily-230511"
+     ]
+    },
+    {
+     "id": "O08",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2022-12-30-daily-221230",
+      "2026-08-17-it-ollama-mcp",
+      "2022-06-14-it-project-urop-4",
+      "2022-08-30-daily-220830",
+      "2023-07-04-backend-internet-230704"
+     ],
+     "related_posts": [
+      "2022-09-12-daily-220912",
+      "2026-04-27-HAE-web-prj",
+      "2022-09-14-daily-220914"
+     ]
+    },
+    {
+     "id": "O09",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2024-02-26-it-osi-7-layers",
+      "2023-07-04-backend-internet-230704",
+      "2026-05-07-HAE-SFaaS-1",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-04-27-HAE-docker-2"
+     ],
+     "related_posts": [
+      "2026-01-30-HAE-business-solution-2",
+      "2026-02-11-HAE-python-data-7",
+      "2023-06-07-daily-230607"
+     ]
+    },
+    {
+     "id": "O10",
+     "group": "other",
+     "type": "N",
+     "recall": 1.0,
+     "rr": 0.5,
+     "first_rank": 2,
+     "related": true,
+     "top": [
+      "2023-01-01-it-leetcode-230101",
+      "2023-06-19-design-pattern-study",
+      "2023-05-04-daily-230504",
+      "2023-05-03-daily-230503",
+      "2026-03-24-HAE-java-2"
+     ],
+     "related_posts": [
+      "2023-03-07-it-leetcode-230307",
+      "2022-10-16-it-info-retrieve-mid",
+      "2026-02-03-HAE-python-data-1"
+     ]
+    },
+    {
+     "id": "O11",
+     "group": "other",
+     "type": "P",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2026-03-04-git-empty-commit",
+      "2024-02-23-it-git-starter",
+      "2026-04-08-HAE-git-1",
+      "2026-05-24-HAE-SFaaS-prj",
+      "2026-04-27-HAE-web-prj"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-docker-2",
+      "2026-04-27-HAE-docker-1",
+      "2022-10-16-it-info-retrieve-mid"
+     ]
+    },
+    {
+     "id": "O12",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-07-04-daily-230704",
+      "2022-08-23-daily-220823",
+      "2022-08-22-daliy-220822",
+      "2022-09-14-daily-220914",
+      "2023-07-07-make-github-pages"
+     ],
+     "related_posts": [
+      "2022-08-30-daily-220830",
+      "2022-09-03-daily-220903",
+      "2026-04-24-it-docker-build-blog"
+     ]
+    },
+    {
+     "id": "O13",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-06-17-py-exe-release",
+      "2026-02-20-HAE-cs-1",
+      "2023-03-04-it-birthday-pair",
+      "2026-02-02-HAE-business-solution-3",
+      "2026-04-27-HAE-web-prj"
+     ],
+     "related_posts": [
+      "2026-02-11-HAE-python-data-7",
+      "2026-02-03-HAE-python-data-1",
+      "2022-08-30-daily-220830"
+     ]
+    },
+    {
+     "id": "O14",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": true,
+     "top": [
+      "2023-07-20-it-boj-1107",
+      "2023-06-23-it-boj-8979",
+      "2023-06-24-it-boj-1213",
+      "2023-06-25-it-boj-1254",
+      "2022-09-17-it-boj-1966"
+     ],
+     "related_posts": [
+      "2023-07-30-it-softeer-584",
+      "2023-08-04-it-how-to-solve",
+      "2023-03-12-it-algorithm-validation"
+     ]
+    },
+    {
+     "id": "O15",
+     "group": "other",
+     "type": "K",
+     "recall": 1.0,
+     "rr": 1.0,
+     "first_rank": 1,
+     "related": null,
+     "top": [
+      "2023-01-02-chatgpt-230102",
+      "2026-01-30-HAE-business-solution-1",
+      "2022-12-26-it-slr-paper-reading-1",
+      "2026-02-02-HAE-business-solution-3",
+      "2026-04-27-HAE-docker-2"
+     ],
+     "related_posts": [
+      "2026-04-27-HAE-web-prj",
+      "2026-03-28-HAE-springboot-1",
+      "2026-01-30-HAE-business-solution-2"
+     ]
+    }
+   ]
+  }
+ },
+ "conditions": {
+  "evaluated_at": "2026-12-25T05:57:03+00:00",
+  "posts": 207,
+  "chunks": 2463,
+  "models": {
+   "large": "bge-m3",
+   "small": "Xenova/multilingual-e5-small (onnx/model_quantized.onnx)"
+  },
+  "chunk_max_tokens": 512,
+  "math_handling": "수식은 그대로 두고 use_math 글에서 $만 제거",
+  "posts_hash": "d0af937c0e262f9a"
+ }
+}

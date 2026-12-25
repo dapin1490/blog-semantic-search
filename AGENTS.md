@@ -2,7 +2,7 @@
 
 코딩 에이전트가 **세션마다 동일한 규칙**으로 작업하기 위한 문서입니다. [cowork-template](https://github.com/dapin1490/cowork-template)에서 1인 프로젝트에 필요한 부분만 발췌해 고쳤습니다.
 
-**저장소 상태**: M2(평가) 완료, M3(블로그 배포) 준비 중. 정식 릴리스 전까지 비공개.
+**저장소 상태**: M3(블로그 배포) 진행 중. 블로그 검색 페이지는 로컬 미리보기까지 확인. 정식 릴리스 전까지 비공개.
 
 ---
 
@@ -48,6 +48,8 @@ Chirpy 테마 Jekyll 블로그 글을 색인해 의미 검색과 RAG 질의응�
 | 블로그 쪽 임베딩 | 브라우저에서 실행 가능한 소형 모델 (`multilingual-e5-small` 계열). 로컬에서도 브라우저와 같은 ONNX 파일로 실행 | ADR 5, 8 |
 | 벡터 DB | Chroma (라이브러리 방식, `data/index/chroma/`) | ADR 8 |
 | 키워드 검색 | BM25 (`rank_bm25`) + Kiwi 형태소 분석, 하이브리드는 RRF | ADR 8 |
+| 블로그 검색 | transformers.js 4.3.2(e5-small `q8`) + `web/assets/js/semantic-search/search-core.js`. 질문은 색인 어휘 사전으로 자름. Python `web` 모드와 결과가 같아야 함 (`web/test/parity.mjs`) | ADR 10 |
+| JS 실행 | `node:22-slim` 컨테이너 (`docker compose run --rm node`) | ADR 10 |
 
 - 전처리 원칙은 **화면에 보이는 글자만 색인** (코드 블록만 예외). 규칙을 바꿀 때는 `verify-anchors`와 테스트로 확인한다 (ADR 8).
 - 역슬래시(`\n`, `\d` 등)가 든 코드를 셸 heredoc으로 쓰면 이 환경(Git Bash)에서 역슬래시가 바뀌는 일이 있었다. 이런 수정은 파일 편집 도구로 직접 한다.
@@ -125,3 +127,4 @@ Chirpy 테마 Jekyll 블로그 글을 색인해 의미 검색과 RAG 질의응�
 | 2026-10-19 | cowork-template에서 발췌해 최초 작성 |
 | 2026-10-22 | M1 완료: 저장소 상태, 고정 기술 스택(Chroma, BM25) 갱신 |
 | 2026-12-25 | M2 완료: 저장소 상태 갱신 |
+| 2026-12-25 | M3: 고정 기술 스택에 브라우저 검색(transformers.js, 어휘 사전 질문 토큰화)과 JS 실행 환경(node 컨테이너) 추가 |

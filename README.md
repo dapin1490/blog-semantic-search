@@ -123,7 +123,28 @@ docker compose run --rm app eval-answers     # 답변 표본과 거절률 -> dat
 - `evaluate`는 기존 블로그 검색(재현), BM25, 벡터와 하이브리드(두 모델)의 Recall@5, MRR@10, 관련 글 적중률을 계산합니다. 결과 해석은 [검색 비교 결과](eval/results/검색_비교.md)에 있습니다.
 - `eval-answers`의 답변에는 블로그 글 내용이 들어가므로 git에서 제외된 `data/eval/`에 저장합니다. `--think`로 사고 모드를 켜고 비교합니다.
 
-### 7. 테스트
+### 7. 블로그 검색 페이지
+
+블로그에는 e5-small 하이브리드 검색을 브라우저에서 돌리는 페이지를 새 파일로만 추가합니다 ([ADR 10](docs/ADR/20261225-1613-m3-browser-search.md)). 코드는 `web/`에 있습니다.
+
+```
+docker compose run --rm app export-web          # 브라우저용 색인 -> data/web/ (index.json, vectors.bin)
+docker compose run --rm node npm install        # 처음 한 번 (PC에 Node를 설치하지 않음)
+docker compose run --rm node npm test           # JS 단위 테스트
+docker compose run --rm node node test/parity.mjs   # 평가셋 50문항으로 Python 결과와 대조
+```
+
+- `parity.mjs`는 `evaluate`를 먼저 돌려 둔 `eval/results/retrieval.json`의 `web` 방식과 비교합니다. 검색 규칙을 바꾸면 다시 돌립니다.
+- 저장소 안에서 화면을 확인하려면 저장소 폴더에서 `python -m http.server 8765`를 띄우고 `http://localhost:8765/web/dev/index.html`을 엽니다 (`data/search.json`에 블로그의 search.json을 받아 두어야 왼쪽 키워드 검색이 됩니다).
+- 블로그에 반영할 때는 아래 파일을 블로그 저장소에 복사하고, 블로그의 로컬 Jekyll로 확인한 뒤 블로그 저장소에서 커밋합니다. 블로그에 새 글을 올린 뒤에는 색인을 다시 만들고(4절) `export-web`부터 다시 합니다.
+
+| 이 저장소 | 블로그 저장소 |
+|---|---|
+| `web/_tabs/semantic-search.md` | `_tabs/semantic-search.md` |
+| `web/assets/js/semantic-search/*.js` | `assets/js/semantic-search/` |
+| `data/web/index.json`, `data/web/vectors.bin` | `assets/data/semantic-search/` |
+
+### 8. 테스트
 
 ```
 docker compose run --rm test

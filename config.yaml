@@ -21,6 +21,7 @@ models:
     onnx_file: onnx/model_quantized.onnx   # 브라우저(transformers.js)가 기본으로 받는 파일
   generator:
     name: qwen3:8b                  # Ollama. 이 PC(VRAM 8GB)의 상한. 가벼운 대안은 gemma3:latest
+    think: false                    # 사고 모드. 켜면 거절 판단이 나아지지만 답변이 몇 배 느려진다 (eval-answers --think로 비교)
 
 answer:
   sources: 5                        # LLM에 근거로 넣을 청크 수 (하이브리드 검색 상위)

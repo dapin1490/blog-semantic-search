@@ -204,7 +204,8 @@ def ask(config: dict, question: str, model: str) -> int:
     generator = config["models"]["generator"]["name"]
     print(f"[{generator}, 근거: 하이브리드 {COLLECTIONS[model]} 상위 {len(sources)}개] {question}\n")
     started, first, answer = time.time(), None, ""
-    for piece in ollama.chat_stream(build_messages(question, sources), model=generator, base_url=config["ollama_url"]):
+    for piece in ollama.chat_stream(build_messages(question, sources), model=generator, base_url=config["ollama_url"],
+                                    think=config["models"]["generator"].get("think", False)):
         first = first or time.time()
         answer += piece
         print(piece, end="", flush=True)
@@ -281,13 +282,17 @@ def evaluate_cmd(config: dict, methods: list[str]) -> int:
 
 
 def generate(config: dict, sources: list[dict], question: str) -> str:
-    pieces = ollama.chat_stream(build_messages(question, sources), model=config["models"]["generator"]["name"],
-                                base_url=config["ollama_url"])
+    generator = config["models"]["generator"]
+    pieces = ollama.chat_stream(build_messages(question, sources), model=generator["name"],
+                                base_url=config["ollama_url"], think=generator.get("think", False))
     return "".join(pieces)
 
 
-def eval_answers(config: dict, model: str, every: int) -> int:
+def eval_answers(config: dict, model: str, every: int, think: bool | None) -> int:
     """답 없는 질문 전부와 답 있는 질문 표본(every번째마다)에 답하게 해 채점표를 만든다."""
+    if think is not None:
+        config["models"]["generator"]["think"] = think
+    think = config["models"]["generator"].get("think", False)
     questions = read_jsonl(EVAL_DIR / "questions.jsonl")
     answerable = [q for q in questions if q["group"] != "unanswerable"]
     sample = [q for q in questions if q["group"] == "unanswerable"] + answerable[::every]
@@ -310,12 +315,13 @@ def eval_answers(config: dict, model: str, every: int) -> int:
         print(f"{q['id']} {'거절' if rows[-1]['refused'] else '답변'} ({rows[-1]['seconds']}초)")
 
     # 답변에는 블로그 글 내용이 들어가므로 data/(git 제외)에 둔다
-    out = data / "eval" / "answers.jsonl"
+    suffix = "_think" if think else ""
+    out = data / "eval" / f"answers{suffix}.jsonl"
     write_jsonl(out, rows)
-    sheet = data / "eval" / "답변_채점표.md"
+    sheet = data / "eval" / f"답변_채점표{suffix}.md"
     lines = ["# 답변 채점표", "",
              f"모델: {config['models']['generator']['name']}, 근거: 하이브리드 {COLLECTIONS[model]} 상위 "
-             f"{config['answer']['sources']}개 (같은 소제목은 합침)", "",
+             f"{config['answer']['sources']}개 (같은 소제목은 합침), 사고 모드 {'켬' if think else '끔'}", "",
              "채점 기준 (각 1~3점)", "- 근거 충실도: 3 출처에 있는 내용만, 2 사소한 덧붙임, 1 출처에 없는 내용을 지어냄",
              "- 답변 적합도: 3 질문에 직접 답함, 2 일부만, 1 엉뚱한 답이거나 답해야 하는데 거절", ""]
     for r in rows:
@@ -330,6 +336,8 @@ def eval_answers(config: dict, model: str, every: int) -> int:
     print(f"\n답 없는 질문 거절: {sum(r['refused'] for r in x)}/{len(x)}")
     print(f"답 있는 질문 잘못 거절: {sum(r['refused'] for r in a)}/{len(a)}, "
           f"핵심 정답 글이 근거에 포함: {sum(r['core_in_sources'] for r in a)}/{len(a)}")
+    seconds = sorted(r["seconds"] for r in rows[1:])  # 첫 질문은 모델을 올리는 시간이 섞인다
+    print(f"답변 시간(첫 질문 제외): 중간 {seconds[len(seconds) // 2]}초, 최대 {seconds[-1]}초")
     print(f"채점표 -> {sheet}")
     return 0
 
@@ -358,6 +366,7 @@ def main() -> int:
     p = sub.add_parser("eval-answers", help="답변 표본 생성과 거절률 -> data/eval/답변_채점표.md")
     p.add_argument("--model", choices=["large", "small"], default="large", help="근거 검색에 쓸 임베딩 모델")
     p.add_argument("--every", type=int, default=5, help="답 있는 질문에서 몇 번째마다 뽑을지")
+    p.add_argument("--think", action=argparse.BooleanOptionalAction, default=None, help="사고 모드 (생략하면 config.yaml 값)")
     args = parser.parse_args()
 
     config = load_config()
@@ -378,7 +387,7 @@ def main() -> int:
     if args.command == "eval-convert":
         return eval_convert(config)
     if args.command == "eval-answers":
-        return eval_answers(config, args.model, args.every)
+        return eval_answers(config, args.model, args.every, args.think)
     if args.command == "evaluate":
         return evaluate_cmd(config, args.methods or list(METHODS))
     return 1

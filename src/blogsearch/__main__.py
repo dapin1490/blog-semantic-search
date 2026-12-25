@@ -280,6 +280,60 @@ def evaluate_cmd(config: dict, methods: list[str]) -> int:
     return 0
 
 
+def generate(config: dict, sources: list[dict], question: str) -> str:
+    pieces = ollama.chat_stream(build_messages(question, sources), model=config["models"]["generator"]["name"],
+                                base_url=config["ollama_url"])
+    return "".join(pieces)
+
+
+def eval_answers(config: dict, model: str, every: int) -> int:
+    """답 없는 질문 전부와 답 있는 질문 표본(every번째마다)에 답하게 해 채점표를 만든다."""
+    questions = read_jsonl(EVAL_DIR / "questions.jsonl")
+    answerable = [q for q in questions if q["group"] != "unanswerable"]
+    sample = [q for q in questions if q["group"] == "unanswerable"] + answerable[::every]
+    data = Path(config["data_dir"])
+    posts = {p["post_id"]: p for p in read_jsonl(data / "processed" / "posts.jsonl")}
+    searcher = Searcher(config)
+
+    rows = []
+    for q in sample:
+        started = time.time()
+        sources = answer_sources(config, searcher, posts, q["question"], model)
+        answer = generate(config, sources, q["question"])
+        rows.append({
+            "id": q["id"], "group": q["group"], "question": q["question"], "answer": answer,
+            "refused": is_refusal(answer), "cited": cited_numbers(answer, len(sources)),
+            "core_in_sources": bool({s["post_id"] for s in sources} & set(q["core"])),
+            "sources": [{k: s[k] for k in ["post_id", "title", "heading", "link"]} for s in sources],
+            "seconds": round(time.time() - started, 1),
+        })
+        print(f"{q['id']} {'거절' if rows[-1]['refused'] else '답변'} ({rows[-1]['seconds']}초)")
+
+    # 답변에는 블로그 글 내용이 들어가므로 data/(git 제외)에 둔다
+    out = data / "eval" / "answers.jsonl"
+    write_jsonl(out, rows)
+    sheet = data / "eval" / "답변_채점표.md"
+    lines = ["# 답변 채점표", "",
+             f"모델: {config['models']['generator']['name']}, 근거: 하이브리드 {COLLECTIONS[model]} 상위 "
+             f"{config['answer']['sources']}개 (같은 소제목은 합침)", "",
+             "채점 기준 (각 1~3점)", "- 근거 충실도: 3 출처에 있는 내용만, 2 사소한 덧붙임, 1 출처에 없는 내용을 지어냄",
+             "- 답변 적합도: 3 질문에 직접 답함, 2 일부만, 1 엉뚱한 답이거나 답해야 하는데 거절", ""]
+    for r in rows:
+        lines += [f"## {r['id']} {r['question']}", "", r["answer"], "", "출처:"]
+        lines += [f"- [{i}] {s['title']}" + (f" > {s['heading']}" if s["heading"] else "") + f" ({s['link']})"
+                  for i, s in enumerate(r["sources"], start=1)]
+        lines += ["", "- 근거 충실도: ", "- 답변 적합도: ", "- 메모: ", ""]
+    sheet.write_text("\n".join(lines), encoding="utf-8")
+
+    x = [r for r in rows if r["group"] == "unanswerable"]
+    a = [r for r in rows if r["group"] != "unanswerable"]
+    print(f"\n답 없는 질문 거절: {sum(r['refused'] for r in x)}/{len(x)}")
+    print(f"답 있는 질문 잘못 거절: {sum(r['refused'] for r in a)}/{len(a)}, "
+          f"핵심 정답 글이 근거에 포함: {sum(r['core_in_sources'] for r in a)}/{len(a)}")
+    print(f"채점표 -> {sheet}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="blogsearch")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -301,6 +355,9 @@ def main() -> int:
     sub.add_parser("eval-convert", help="평가셋 표(eval/평가셋.md) -> eval/questions.jsonl, 정답 글 이름 확인")
     p = sub.add_parser("evaluate", help="검색 방식 비교 (Recall@5, MRR@10, 관련 글 적중률) -> eval/results/retrieval.json")
     p.add_argument("methods", nargs="*", choices=list(METHODS), help="생략하면 전부")
+    p = sub.add_parser("eval-answers", help="답변 표본 생성과 거절률 -> data/eval/답변_채점표.md")
+    p.add_argument("--model", choices=["large", "small"], default="large", help="근거 검색에 쓸 임베딩 모델")
+    p.add_argument("--every", type=int, default=5, help="답 있는 질문에서 몇 번째마다 뽑을지")
     args = parser.parse_args()
 
     config = load_config()
@@ -320,6 +377,8 @@ def main() -> int:
         return verify_anchors(config)
     if args.command == "eval-convert":
         return eval_convert(config)
+    if args.command == "eval-answers":
+        return eval_answers(config, args.model, args.every)
     if args.command == "evaluate":
         return evaluate_cmd(config, args.methods or list(METHODS))
     return 1

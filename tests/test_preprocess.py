@@ -252,6 +252,30 @@ def test_bold_markers_removed():
     assert "중요한 말" in clean("**중요한** 말")
 
 
+def test_markdown_escape_backslash_removed():
+    # 기호를 글자로 쓰려고 붙인 역슬래시는 화면에 보이지 않는다
+    assert clean(r"\[예제 1.3] snake\_case 1\. 2\*3") == "[예제 1.3] snake_case 1. 2*3"
+
+
+def test_escaped_heading_keeps_anchor_and_loses_backslash():
+    text = clean(r"## \[예제 1.3] 가속도 변환")
+    assert text.startswith("## [예제 1.3] 가속도 변환 {#")
+    assert "\\" not in text
+
+
+def test_escaped_asterisks_are_not_bold_markers():
+    assert clean(r"\*\*별표 두 개\*\*") == "**별표 두 개**"
+
+
+def test_backslash_in_inline_code_kept():
+    assert clean(r"`C:\[dir]` 경로") == r"C:\[dir] 경로"
+
+
+def test_backslash_before_letter_kept():
+    # 이스케이프 대상이 아닌 글자 앞의 역슬래시는 그대로 보인다 (예: 수식 명령, 정규식 설명)
+    assert r"\d" in clean(r"숫자는 \d 로 찾는다")
+
+
 def test_table_keeps_cell_text():
     text = clean("""\
         | 구분 | 설명 |

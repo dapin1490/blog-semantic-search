@@ -35,6 +35,8 @@ INLINE_CODE = re.compile(r"(`+)(.+?)\1")
 TABLE_SEPARATOR = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
 BLOCK_TAG = re.compile(r"<(/?)(details|div)\b([^>]*)>", re.I)
 MARKDOWN_ATTR = re.compile(r"""markdown\s*=\s*["']?1""")
+# kramdown이 역슬래시로 이스케이프하는 기호
+MD_ESCAPE = re.compile(r"""\\([\\.*_+\-=`()\[\]{}#!:|"'$<>^~])""")
 
 
 def post_url(post_id: str, baseurl: str, permalink: str) -> str:
@@ -168,11 +170,15 @@ def clean_body(md: str, *, use_math: bool = False, render_liquid: bool = True,
         text, removed["code_blocks"] = _remove_fenced_code(text)
     text = _mark_anchors(text)
 
-    def stash(m: re.Match) -> str:
-        codes.append(m.group(2))
-        return f"\x00{len(codes) - 1}\x00"
+    def stash(group: int):
+        def keep(m: re.Match) -> str:
+            codes.append(m.group(group))
+            return f"\x00{len(codes) - 1}\x00"
+        return keep
 
-    text = INLINE_CODE.sub(stash, text)
+    text = INLINE_CODE.sub(stash(2), text)
+    # 마크다운 이스케이프(\[, \_ 등)는 역슬래시 없이 기호만 보인다. 기호가 굵게, 링크 같은 규칙에 걸리지 않게 같이 빼 둔다
+    text = MD_ESCAPE.sub(stash(1), text)
 
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     # 안쪽까지 통째로 지우는 태그. summary는 "코드 보기" 같은 버튼 이름이다 (Liquid strip_html은 남긴다)

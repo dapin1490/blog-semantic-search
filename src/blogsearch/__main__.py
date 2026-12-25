@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 from . import ollama
-from .answer import build_messages, cited_numbers
+from .answer import build_messages, cited_numbers, is_refusal, merge_sources
 from .chunking import chunk_post
 from .config import load_config
 from .e5 import PASSAGE_PREFIX, E5Embedder, passage_token_counter
@@ -184,17 +184,22 @@ def search(config: dict, query: str, mode: str, model: str, k: int, show_chunks:
     return 0
 
 
-def ask(config: dict, question: str, model: str) -> int:
-    data = Path(config["data_dir"])
-    posts = {p["post_id"]: p for p in read_jsonl(data / "processed" / "posts.jsonl")}
-    searcher = Searcher(config)
-    hits = searcher.search(question, "hybrid", model, config["answer"]["sources"])
+def answer_sources(config: dict, searcher: Searcher, posts: dict, question: str, model: str) -> list[dict]:
+    """하이브리드 검색 상위 청크 -> 답변 근거 자료. 같은 소제목의 청크는 하나로 합친다."""
     sources = []
-    for cid, _ in hits:
+    for cid, _ in searcher.search(question, "hybrid", model, config["answer"]["sources"]):
         c = searcher.chunks[cid]
         post = posts[c["post_id"]]
         link = config["blog"]["site_url"].rstrip("/") + post["url"] + (f"#{c['anchor']}" if c["anchor"] else "")
-        sources.append({"title": post["title"], "heading": " > ".join(c["heading_path"]), "text": c["text"], "link": link})
+        sources.append({"chunk_id": cid, "post_id": c["post_id"], "title": post["title"],
+                        "heading": " > ".join(c["heading_path"]), "text": c["text"], "link": link})
+    return merge_sources(sources)
+
+
+def ask(config: dict, question: str, model: str) -> int:
+    data = Path(config["data_dir"])
+    posts = {p["post_id"]: p for p in read_jsonl(data / "processed" / "posts.jsonl")}
+    sources = answer_sources(config, Searcher(config), posts, question, model)
 
     generator = config["models"]["generator"]["name"]
     print(f"[{generator}, 근거: 하이브리드 {COLLECTIONS[model]} 상위 {len(sources)}개] {question}\n")

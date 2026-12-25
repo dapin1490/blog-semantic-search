@@ -10,12 +10,38 @@ SYSTEM_PROMPT = """너는 개인 기술 블로그의 글을 근거로 답하는 
 5. 먼저 질문에 직접 답하고, 자료에 있는 조건, 순서, 예외 같은 관련 내용을 2~5문장으로 덧붙인다."""
 
 
+REFUSAL = "블로그에 해당 내용이 없습니다"
+
+
+def is_refusal(answer: str) -> bool:
+    return answer.strip().startswith(REFUSAL)
+
+
+def _body(text: str) -> str:
+    return text.split("\n", 1)[1] if "\n" in text else text  # 첫 줄은 머리말
+
+
+def merge_sources(sources: list[dict]) -> list[dict]:
+    """같은 소제목(같은 링크)의 청크를 자료 하나로 합친다. 자리는 먼저 나온 순위, 본문은 글 순서."""
+    groups: dict[str, list[dict]] = {}
+    for s in sources:
+        groups.setdefault(s["link"], []).append(s)
+    merged = []
+    for link, group in groups.items():
+        if len(group) == 1:
+            merged.append(group[0])
+            continue
+        group = sorted(group, key=lambda s: int(s["chunk_id"].rsplit("#", 1)[1]))
+        text = "\n".join([group[0]["text"]] + [_body(s["text"]) for s in group[1:]])
+        merged.append({**group[0], "text": text})
+    return merged
+
+
 def build_messages(question: str, sources: list[dict]) -> list[dict]:
     blocks = []
     for i, s in enumerate(sources, start=1):
         label = f"{s['title']} > {s['heading']}" if s["heading"] else s["title"]
-        body = s["text"].split("\n", 1)[1] if "\n" in s["text"] else s["text"]  # 첫 줄 머리말은 번호 줄과 겹친다
-        blocks.append(f"[{i}] {label}\n{body}")
+        blocks.append(f"[{i}] {label}\n{_body(s['text'])}")  # 머리말은 번호 줄과 겹친다
     user = "[자료]\n\n" + "\n\n".join(blocks) + f"\n\n질문: {question}"
     return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]
 

@@ -1,4 +1,5 @@
 import argparse
+import gzip
 import json
 import sys
 import time
@@ -6,11 +7,13 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+import numpy as np
+
 from . import ollama
 from .answer import build_messages, cited_numbers, is_refusal, merge_sources
 from .chunking import chunk_post
 from .config import load_config
-from .e5 import PASSAGE_PREFIX, E5Embedder, passage_token_counter
+from .e5 import PASSAGE_PREFIX, QUERY_PREFIX, E5Embedder, passage_token_counter
 from .evalset import parse_evalset
 from .evaluate import LABELS, METHODS, run_all
 from .keyword import load_records
@@ -19,6 +22,7 @@ from .preprocess import preprocess_all
 from .results import post_vectors, related_posts
 from .search import KEEP_TAGS, Searcher, related_path, write_bm25_tokens
 from .verify import fetch_live_ids, missing_anchors
+from .webexport import build_web_index
 
 
 def check(config: dict) -> int:
@@ -344,6 +348,36 @@ def eval_answers(config: dict, model: str, every: int, think: bool | None) -> in
     return 0
 
 
+def export_web(config: dict) -> int:
+    """블로그 검색 페이지가 받을 색인 -> data/web/ (블로그 저장소의 assets/data/semantic-search/로 복사)."""
+    data = Path(config["data_dir"])
+    posts = {p["post_id"]: p for p in read_jsonl(data / "processed" / "posts.jsonl")}
+    chunks = read_jsonl(data / "processed" / "chunks.jsonl")
+    tokens = {r["chunk_id"]: r["tokens"] for r in read_jsonl(data / "index" / "bm25_tokens.jsonl")}
+    ids = [c["chunk_id"] for c in chunks]
+    got = open_client(data).get_collection(COLLECTIONS["small"]).get(ids=ids, include=["embeddings"])
+    order = {cid: i for i, cid in enumerate(got["ids"])}
+    vectors = np.asarray(got["embeddings"], dtype=np.float32)[[order[c] for c in ids]]
+    related = json.loads(related_path(data, "small").read_text(encoding="utf-8"))
+
+    small, results = config["models"]["small"], config["results"]
+    index, blob = build_web_index(
+        chunks, posts, vectors, [tokens[c] for c in ids], related,
+        settings={"threshold": results["threshold"]["small"], "related_threshold": results["related_threshold"]["small"],
+                  "related_count": results["related_count"], "more_count": results["more_count"]},
+        model={"repo": small["repo"], "file": small["onnx_file"], "query_prefix": QUERY_PREFIX},
+    )
+    out = data / "web"
+    out.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(index, ensure_ascii=False, separators=(",", ":"))
+    (out / "index.json").write_text(text, encoding="utf-8")
+    (out / "vectors.bin").write_bytes(blob)
+    for name, raw in [("index.json", text.encode("utf-8")), ("vectors.bin", blob)]:
+        print(f"{name}: {len(raw) / 1e6:.2f}MB (gzip {len(gzip.compress(raw)) / 1e6:.2f}MB)")
+    print(f"글 {len(index['posts'])}개, 청크 {len(index['chunks'])}개, BM25 단어 {len(index['bm25']['terms'])}개 -> {out}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="blogsearch")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -371,6 +405,7 @@ def main() -> int:
     p.add_argument("--model", choices=["large", "small"], default="large", help="근거 검색에 쓸 임베딩 모델")
     p.add_argument("--every", type=int, default=5, help="답 있는 질문에서 몇 번째마다 뽑을지")
     p.add_argument("--think", action=argparse.BooleanOptionalAction, default=None, help="사고 모드 (생략하면 config.yaml 값)")
+    sub.add_parser("export-web", help="블로그 검색 페이지용 색인 -> data/web/ (index.json, vectors.bin)")
     args = parser.parse_args()
 
     config = load_config()
@@ -392,6 +427,8 @@ def main() -> int:
         return eval_convert(config)
     if args.command == "eval-answers":
         return eval_answers(config, args.model, args.every, args.think)
+    if args.command == "export-web":
+        return export_web(config)
     if args.command == "evaluate":
         return evaluate_cmd(config, args.methods or list(METHODS))
     return 1
